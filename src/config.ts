@@ -43,8 +43,8 @@ export const LINKS = {
   login: 'https://my.leadschilly.com',
   // Free 30-day pilot (decided 25 Oct 2026): sales-led, so it opens a WhatsApp chat with our own AI, not a sign-up.
   pilot: 'https://wa.me/918062178859?text=' + encodeURIComponent("Hi, I'd like the free 30-day pilot"),
-  // TODO: replace with Leadschilly's own public booking page from the app (Calendar → booking link, /b/<link>).
-  demo: '/#demo',
+  // Leadschilly Sales → Calendar "Video call" (30 min). Each booking becomes a lead there (source: booking page).
+  demo: 'https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=website&utm_campaign=book_demo',
 }
 
 export const NAV = [
