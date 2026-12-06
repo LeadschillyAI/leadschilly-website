@@ -1,0 +1,30 @@
+---
+// Cookie banner. Shown until the visitor chooses; the choice is kept in localStorage ('all' or 'necessary') and
+// pushed to Consent Mode, so Tag Manager fires GA4 and Clarity only after "Accept all". Footer "Cookie settings" reopens it.
+---
+<div id="cookie-banner" class="cookie" role="dialog" aria-live="polite" aria-label="Cookie choices" hidden>
+  <p>We use cookies for anonymous analytics and session replays, so we can see which pages help and which confuse. Nothing runs until you choose. <a href="/privacy-policy/">Privacy policy</a></p>
+  <div class="cookie-btns">
+    <button type="button" class="btn btn-sm btn-outline" data-consent="necessary">Only necessary</button>
+    <button type="button" class="btn btn-sm btn-primary" data-consent="all">Accept all</button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var el = document.getElementById('cookie-banner'); if (!el) return
+    function get() { try { return localStorage.getItem('lc_consent') } catch (e) { return null } }
+    function show() { el.hidden = false }
+    function choose(v) {
+      try { localStorage.setItem('lc_consent', v) } catch (e) {}
+      var g = v === 'all' ? 'granted' : 'denied'
+      window.dataLayer = window.dataLayer || []
+      function gtag() { dataLayer.push(arguments) }
+      gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g })
+      dataLayer.push({ event: 'consent_update', consent_choice: v })
+      el.hidden = true
+    }
+    el.querySelectorAll('[data-consent]').forEach(function (b) { b.addEventListener('click', function () { choose(b.getAttribute('data-consent')) }) })
+    document.querySelectorAll('[data-cookie-settings]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show() }) })
+    if (!get()) show()
+  })()
+</script>

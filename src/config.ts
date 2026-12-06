@@ -28,7 +28,9 @@ export const SITE = {
   ],
 }
 
-// Google Analytics 4 Measurement ID (starts with G-). Analytics stays off while this is empty.
+// Google Tag Manager container. It loads GA4 (G-DS81JJZWY7) and Clarity, and only after the visitor accepts cookies.
+export const GTM_ID = 'GTM-5LNQKJN2'
+// GA4 Measurement ID, kept for reference; GA4 is now loaded through Tag Manager, not directly.
 // Stream "leadschilly.com - GA4" in property 340446040 (sent by Deepanshu, 27 Oct 2026).
 export const GA_ID = 'G-DS81JJZWY7'
 
@@ -41,8 +43,10 @@ export const LINKS = {
   whatsappHi: 'https://wa.me/918062178859?text=Hi',
   whatsapp: 'https://wa.me/918062178859',
   login: 'https://my.leadschilly.com',
-  // Free 30-day pilot (decided 25 Oct 2026): sales-led, so it opens a WhatsApp chat with our own AI, not a sign-up.
-  pilot: 'https://wa.me/918062178859?text=' + encodeURIComponent("Hi, I'd like the free 30-day pilot"),
+  // Main button (6 Dec 2026): self-serve free 14-day trial at my.leadschilly.com/start.
+  trial: 'https://my.leadschilly.com/start?utm_source=website&utm_campaign=free_trial',
+  // 30-day pilot: offered only after a sales conversation, so it opens WhatsApp, not a sign-up.
+  pilot: 'https://wa.me/918062178859?text=' + encodeURIComponent("Hi, I'd like to talk about a 30-day pilot"),
   // Leadschilly Sales → Calendar "Video call" (30 min). Each booking becomes a lead there (source: booking page).
   demo: 'https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=website&utm_campaign=book_demo',
 }

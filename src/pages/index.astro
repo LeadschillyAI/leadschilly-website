@@ -40,13 +40,10 @@ const icon = {
           <h1 class="h1">More <span class="underline-orange rotate" data-phrases='["site visits","booked calendars","serious buyers","closings","video calls on weekdays","replies at 11 pm"]'>site visits</span> from the leads you already pay for.</h1>
           <p class="lead" style="font-size: 20px; max-width: 600px;">Leadschilly's AI sales agent replies to every property lead on WhatsApp in seconds, qualifies the buyer and books the site visit on your rep's calendar. Your team starts each morning with visits already booked.</p>
           <div class="btns" style="padding-top: 8px;">
-            <a class="btn btn-lg btn-primary lift" href={LINKS.whatsappHi}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
-              {AI ? 'Send "Hi" and watch it reply' : 'Chat with us on WhatsApp'}
-            </a>
+            <a class="btn btn-lg btn-primary lift" href={LINKS.trial}>Start your free 14-day trial</a>
             <a class="btn btn-lg btn-white" href={LINKS.demo}>Book a 15-minute demo</a>
           </div>
-          <p class="small">{AI ? 'Our AI will treat you like a buyer. Takes 2 minutes. No sign-up.' : 'Ask us anything about your leads. No sign-up.'}</p>
+          <p class="small">14 days free. No card needed. Your business is ready in 2 minutes. <a class="soft-link" href={LINKS.whatsappHi}>{AI ? 'Or send "Hi" and watch the AI reply' : 'Or chat with us on WhatsApp'}</a></p>
         </div>
         <PhoneChat />
       </div>
@@ -214,9 +211,9 @@ const icon = {
       <div class="inner">
         <span class="dots" aria-hidden="true"><span style="background: var(--magenta);"></span><span style="background: var(--blue);"></span><span style="background: var(--orange);"></span></span>
         <h2>Your next lead gets answered in seconds. Even at 11 pm.</h2>
-        <p style="font-size: 18px; max-width: 640px;">Try Leadschilly free for 30 days on your own leads. We set it up with you, and you keep it only if it books you more site visits.</p>
+        <p style="font-size: 18px; max-width: 640px;">Try Leadschilly free for 14 days on your own leads. No card needed, and you keep it only if it books you more site visits.</p>
         <div class="btns" style="justify-content: center;">
-          <a class="btn btn-lg btn-white" href={LINKS.pilot}>Get a free 30-day pilot</a>
+          <a class="btn btn-lg btn-white" href={LINKS.trial}>Start your free 14-day trial</a>
           <a class="btn btn-lg btn-ghost-light" href={LINKS.demo}>Book a demo</a>
         </div>
         <a class="soft-link" href={LINKS.whatsappHi} style="font-size: 16px; font-weight: 600;">{AI ? 'Or send "Hi" and watch it reply' : 'Or just say "Hi" on WhatsApp'}</a>

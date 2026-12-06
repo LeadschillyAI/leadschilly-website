@@ -320,3 +320,11 @@ p { margin: 0; }
 .bg-warm { background: var(--warm); }
 .card-top { background: #fff; box-shadow: var(--shadow-card); border: 1px solid var(--line); border-top: 6px solid var(--accent, var(--navy)); padding: 32px; }
 .accent-magenta { --accent: var(--magenta); } .accent-blue { --accent: var(--blue); } .accent-orange { --accent: var(--orange); }
+
+/* Cookie banner */
+.cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; margin: 0 auto; max-width: 720px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 20px 50px rgba(28,26,58,.18); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.cookie[hidden] { display: none; }
+.cookie p { margin: 0; flex: 1 1 320px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.cookie p a { color: var(--ai); text-decoration: underline; }
+.cookie-btns { display: flex; gap: 10px; flex: 0 0 auto; }
+.cookie .btn { white-space: nowrap; }
