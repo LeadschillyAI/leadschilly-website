@@ -25,6 +25,7 @@ const year = new Date().getFullYear()
       <div style="flex: 1 1 200px;">
         <span class="footer-head">Legal</span>
         {LEGAL.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="#" data-cookie-settings>Cookie settings</a>
       </div>
     </div>
     <p class="copyright">© {year} {SITE.legalName} Proudly made in India. · CIN {SITE.cin} · GSTIN {SITE.gstin}</p>
