@@ -57,6 +57,7 @@ export const NAV = [
   { href: '/#who', label: "Who it's for" },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/blog/', label: 'Blog' },
+  { href: '/developers/', label: 'Developers' },
 ]
 
 export const LEGAL = [
