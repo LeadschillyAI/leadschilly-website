@@ -1,0 +1,1781 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Leadschilly API",
+    "version": "1.0.0",
+    "description": "Send leads into Leadschilly, read them back, and get events as they happen. Every request is scoped to one business by its API key.",
+    "contact": {
+      "name": "Leadschilly developer support",
+      "email": "admin@leadschilly.com",
+      "url": "https://leadschilly.com/developers/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://ayjizagfhgfhddagqhow.supabase.co/rest/v1",
+      "description": "Leads API"
+    }
+  ],
+  "security": [
+    {
+      "PublicKey": [],
+      "ApiKey": []
+    }
+  ],
+  "paths": {
+    "/rpc/api_create_lead": {
+      "post": {
+        "operationId": "createLead",
+        "summary": "Create a lead",
+        "tags": [
+          "Leads"
+        ],
+        "description": "Adds a lead to the business the API key belongs to. It runs the same path as any new lead: duplicate check on the phone number, lead distribution, alerts to the assigned person and the business's automations. Needs an API key with the leads:write permission.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "lead"
+                ],
+                "properties": {
+                  "lead": {
+                    "$ref": "#/components/schemas/LeadInput"
+                  }
+                }
+              },
+              "example": {
+                "lead": {
+                  "name": "Arjun Mehta",
+                  "phone": "+91 98450 12345",
+                  "source": "make",
+                  "budget": "₹1.2 Cr",
+                  "location": "Whitefield",
+                  "attribution": {
+                    "campaign_name": "Whitefield 3BHK"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The lead's id, and whether it is new or an existing lead that enquired again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "lead_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "is_new": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "lead_id": "3f6c2a1e-7b1d-4b8e-9a51-2f1c0f6d9e11",
+                  "is_new": true
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthError"
+          },
+          "403": {
+            "$ref": "#/components/responses/AuthError"
+          }
+        }
+      }
+    },
+    "/rpc/api_list_leads": {
+      "post": {
+        "operationId": "listLeads",
+        "summary": "List leads",
+        "tags": [
+          "Leads"
+        ],
+        "description": "Returns the business's leads, newest first, up to 500 at a time. Use since to fetch only leads with activity after a time. Needs an API key with the leads:read permission.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "since": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time",
+                    "description": "Only leads with activity at or after this time."
+                  },
+                  "max_rows": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "default": 100
+                  }
+                }
+              },
+              "example": {
+                "since": "2026-12-01T00:00:00+05:30",
+                "max_rows": 100
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "An array of leads.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Lead"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthError"
+          },
+          "403": {
+            "$ref": "#/components/responses/AuthError"
+          }
+        }
+      }
+    },
+    "/api/in/{linkKey}": {
+      "servers": [
+        {
+          "url": "https://my.leadschilly.com",
+          "description": "Lead links"
+        }
+      ],
+      "post": {
+        "operationId": "submitToLeadLink",
+        "summary": "Send a form submission to a lead link",
+        "tags": [
+          "Lead links"
+        ],
+        "security": [],
+        "description": "For website forms, landing pages and form builders. No API key: the link itself identifies the business (Settings → Integrations → Website forms). Accepts JSON, a normal form post or multipart. A phone number is needed. Spam limits: 3 submissions per phone number in 10 minutes and 20 a minute per link.",
+        "parameters": [
+          {
+            "name": "linkKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^si_[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "_redirect": {
+                    "type": "string",
+                    "description": "An https address to send the visitor to after a form post."
+                  },
+                  "_lc_id": {
+                    "type": "string",
+                    "description": "Your own id for this submission (8–64 letters, digits, . _ -). A retry with the same id adds the lead once."
+                  },
+                  "_lc_hp": {
+                    "type": "string",
+                    "description": "Hidden honeypot field: leave it empty. Submissions that fill it are ignored."
+                  }
+                }
+              },
+              "example": {
+                "name": "Arjun Mehta",
+                "phone": "9845012345",
+                "project": "Aranya Heights",
+                "_lc_id": "form-2026-12-07-0001"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ok and status: added, received (stored, being added) or needs_phone.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "added",
+                        "received",
+                        "needs_phone"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "303": {
+            "description": "Redirect to _redirect after a form post."
+          },
+          "404": {
+            "description": "The link is not active."
+          },
+          "413": {
+            "description": "Larger than 200 KB."
+          },
+          "429": {
+            "description": "Too many submissions. Try again in a few minutes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "limited"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "lead.created": {
+      "post": {
+        "summary": "lead.created",
+        "description": "A new lead was added (any source). Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "lead.created"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "lead.created"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "lead.enquiry": {
+      "post": {
+        "summary": "lead.enquiry",
+        "description": "An existing lead enquired again. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "lead.enquiry"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "lead.enquiry"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "enquiry": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "lead.stage_changed": {
+      "post": {
+        "summary": "lead.stage_changed",
+        "description": "A lead moved to another stage. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "lead.stage_changed"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "lead.stage_changed"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "from_stage": {},
+                      "to_stage": {},
+                      "from_stage_id": {},
+                      "to_stage_id": {},
+                      "stage_name": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "lead.assigned": {
+      "post": {
+        "summary": "lead.assigned",
+        "description": "A lead was assigned or reassigned. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "lead.assigned"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "lead.assigned"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "previous_assigned_to": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "lead.tag_added": {
+      "post": {
+        "summary": "lead.tag_added",
+        "description": "A tag was added to a lead. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "lead.tag_added"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "lead.tag_added"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "tag": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "lead.field_changed": {
+      "post": {
+        "summary": "lead.field_changed",
+        "description": "A lead field changed. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "lead.field_changed"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "lead.field_changed"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "field": {},
+                      "to": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "form.submitted": {
+      "post": {
+        "summary": "form.submitted",
+        "description": "A Leadschilly form was submitted. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "form.submitted"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "form.submitted"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "form": {},
+                      "form_name": {},
+                      "message": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "message.received": {
+      "post": {
+        "summary": "message.received",
+        "description": "A lead sent a message (WhatsApp, chat). Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "message.received"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "message.received"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "message": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "task.created": {
+      "post": {
+        "summary": "task.created",
+        "description": "A task or call-back was created. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "task.created"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "task.created"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "task": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "appointment.booked": {
+      "post": {
+        "summary": "appointment.booked",
+        "description": "A site visit or meeting was booked. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "appointment.booked"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "appointment.booked"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "appointment": {},
+                      "calendar_id": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "appointment.rescheduled": {
+      "post": {
+        "summary": "appointment.rescheduled",
+        "description": "An appointment moved. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "appointment.rescheduled"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "appointment.rescheduled"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "appointment": {},
+                      "calendar_id": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "appointment.cancelled": {
+      "post": {
+        "summary": "appointment.cancelled",
+        "description": "An appointment was cancelled. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "appointment.cancelled"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "appointment.cancelled"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "appointment": {},
+                      "calendar_id": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "appointment.confirmed": {
+      "post": {
+        "summary": "appointment.confirmed",
+        "description": "The lead confirmed an appointment. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "appointment.confirmed"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "appointment.confirmed"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "appointment": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "appointment.completed": {
+      "post": {
+        "summary": "appointment.completed",
+        "description": "An appointment was marked done. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "appointment.completed"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "appointment.completed"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "appointment": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "appointment.no_show": {
+      "post": {
+        "summary": "appointment.no_show",
+        "description": "The lead didn't turn up. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "appointment.no_show"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "appointment.no_show"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      "appointment": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "call.missed": {
+      "post": {
+        "summary": "call.missed",
+        "description": "A call from a lead was missed. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "call.missed"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "call.missed"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    },
+    "call.ended": {
+      "post": {
+        "summary": "call.ended",
+        "description": "A call with a lead ended. Sent to every webhook address subscribed to this event (or to *).",
+        "parameters": [
+          {
+            "name": "X-Leadschilly-Event",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "call.ended"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Timestamp",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "example": "1796621728"
+            }
+          },
+          {
+            "name": "X-Leadschilly-Signature",
+            "in": "header",
+            "description": "sha256= followed by the hex HMAC-SHA256 of \"<timestamp>.<raw body>\" with your webhook secret.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "call.ended"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "lead": {
+                        "$ref": "#/components/schemas/Lead"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Received. Any other answer, or no answer in 8 seconds, is retried."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "Your Leadschilly API key (starts lc_live_). Create it in Settings → Integrations → Make.com, n8n, Zapier & API. Shown once; keep it secret."
+      },
+      "PublicKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "apikey",
+        "description": "Leadschilly's public key, the same for every business and not a secret: sb_publishable_XtadDqdpV6Q0HLJpAvq3ZA_kKnQSs4h"
+      }
+    },
+    "schemas": {
+      "LeadInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Arjun Mehta"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Mobile number. Leads are matched on the phone number, so a second enquiry from the same number joins the existing lead instead of creating a new one.",
+            "example": "+91 98450 12345"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "arjun@example.com"
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the lead came from. Defaults to \"api\".",
+            "example": "make"
+          },
+          "attribution": {
+            "type": "object",
+            "description": "Campaign details, kept on the lead for reports.",
+            "properties": {
+              "campaign_name": {
+                "type": "string"
+              },
+              "adset_name": {
+                "type": "string"
+              },
+              "ad_name": {
+                "type": "string"
+              },
+              "utm_source": {
+                "type": "string"
+              },
+              "utm_medium": {
+                "type": "string"
+              },
+              "utm_campaign": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "example": {
+              "campaign_name": "Whitefield 3BHK",
+              "utm_source": "google"
+            }
+          },
+          "project": {
+            "type": "string",
+            "example": "Aranya Heights"
+          },
+          "budget": {
+            "type": "string",
+            "example": "₹1.2 Cr"
+          },
+          "location": {
+            "type": "string",
+            "example": "Whitefield"
+          },
+          "configuration": {
+            "type": "string",
+            "example": "3 BHK"
+          },
+          "timeline": {
+            "type": "string",
+            "example": "Within 3 months"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "custom": {
+            "type": "object",
+            "description": "Values for your business's own lead fields, by field key.",
+            "additionalProperties": true
+          },
+          "answers": {
+            "type": "object",
+            "description": "Form answers (question → answer). Kept on the lead and matched to lead fields where the names match.",
+            "additionalProperties": true
+          }
+        }
+      },
+      "Lead": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "description": "The standard step the lead is at (new, contacted, qualified, visit_scheduled, visit_done, negotiation, booked, lost …)."
+          },
+          "stage_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "stage_label": {
+            "type": "string",
+            "description": "The stage's name in your pipeline."
+          },
+          "pipeline": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "assigned_to": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "campaign": {
+            "type": "object",
+            "properties": {
+              "campaign_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adset_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ad_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "utm_source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "utm_medium": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "utm_campaign": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "fields": {
+            "type": "object",
+            "description": "budget, location, configuration, timeline, project, language and your custom fields.",
+            "additionalProperties": true
+          },
+          "enquiry_count": {
+            "type": "integer"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_activity_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "28000"
+          },
+          "message": {
+            "type": "string",
+            "example": "Missing or invalid API key (send it in the x-api-key header)"
+          },
+          "details": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "responses": {
+      "AuthError": {
+        "description": "code 28000: missing or invalid API key. code 42501: the key lacks the permission this call needs.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Leads"
+    },
+    {
+      "name": "Lead links"
+    }
+  ]
+}

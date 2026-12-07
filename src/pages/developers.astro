@@ -1,0 +1,284 @@
+---
+// Developers: the Leadschilly API, webhooks and lead links. The machine-readable spec is /openapi.json (OpenAPI 3.1).
+// Facts here come from the live system (7 Dec 2026): api_create_lead / api_list_leads, the webhook dispatcher, the lead-link endpoint.
+import Base from '../layouts/Base.astro'
+import { LINKS, SITE } from '../config'
+
+const BASE = 'https://ayjizagfhgfhddagqhow.supabase.co/rest/v1'
+// Public client key: the same for every business, safe to publish (it only identifies Leadschilly; the API key decides access).
+const PUBLIC_KEY = 'sb_publishable_XtadDqdpV6Q0HLJpAvq3ZA_kKnQSs4h'
+
+const curlCreate = `curl -X POST "${BASE}/rpc/api_create_lead" \\
+  -H "apikey: ${PUBLIC_KEY}" \\
+  -H "x-api-key: lc_live_YOUR_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "lead": {
+      "name": "Arjun Mehta",
+      "phone": "+91 98450 12345",
+      "source": "make",
+      "budget": "₹1.2 Cr",
+      "location": "Whitefield",
+      "attribution": { "campaign_name": "Whitefield 3BHK" }
+    }
+  }'`
+
+const createResponse = `{
+  "lead_id": "3f6c2a1e-7b1d-4b8e-9a51-2f1c0f6d9e11",
+  "is_new": true
+}`
+
+const curlList = `curl -X POST "${BASE}/rpc/api_list_leads" \\
+  -H "apikey: ${PUBLIC_KEY}" \\
+  -H "x-api-key: lc_live_YOUR_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "since": "2026-12-01T00:00:00+05:30", "max_rows": 100 }'`
+
+const leadObject = `{
+  "id": "3f6c2a1e-7b1d-4b8e-9a51-2f1c0f6d9e11",
+  "name": "Arjun Mehta",
+  "phone": "+919845012345",
+  "email": null,
+  "source": "make",
+  "stage": "contacted",
+  "stage_id": "8b0e…",
+  "stage_label": "Contacted",
+  "pipeline": { "id": "1c9a…", "name": "Sales" },
+  "score": 62,
+  "assigned_to": { "id": "50f5…", "name": "Sharath", "email": "sharath@yourfirm.com" },
+  "campaign": {
+    "campaign_name": "Whitefield 3BHK", "adset_name": null, "ad_name": null,
+    "utm_source": null, "utm_medium": null, "utm_campaign": null
+  },
+  "attribution": { "campaign_name": "Whitefield 3BHK" },
+  "fields": { "budget": "₹1.2 Cr", "location": "Whitefield", "configuration": "3 BHK" },
+  "enquiry_count": 1,
+  "tags": ["hot"],
+  "created_at": "2026-12-07T10:41:02+05:30",
+  "last_activity_at": "2026-12-07T10:43:15+05:30"
+}`
+
+const webhookBody = `POST https://your-server.example.com/leadschilly
+Content-Type: application/json
+User-Agent: Leadschilly-Webhooks/1
+X-Leadschilly-Event: lead.created
+X-Leadschilly-Timestamp: 1796621728
+X-Leadschilly-Signature: sha256=5d41402abc4b2a76b9719d911017c592…
+
+{
+  "id": "0b7d…",
+  "type": "lead.created",
+  "created_at": "2026-12-07T10:41:02+05:30",
+  "data": { "lead": { …the lead object… } }
+}`
+
+const verifyNode = `import crypto from 'node:crypto'
+
+// rawBody: the request body exactly as received (a string), before any JSON parsing.
+// secret: your webhook's secret, the whole string including "whsec_".
+export function isFromLeadschilly(rawBody, headers, secret) {
+  const ts = headers['x-leadschilly-timestamp'] ?? ''
+  const got = (headers['x-leadschilly-signature'] ?? '').replace(/^sha256=/, '')
+  const want = crypto.createHmac('sha256', secret).update(ts + '.' + rawBody).digest('hex')
+  const fresh = Math.abs(Date.now() / 1000 - Number(ts)) < 300   // refuse anything older than 5 minutes
+  return fresh && got.length === want.length &&
+    crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want))
+}`
+
+const verifyPython = `import hashlib, hmac, time
+
+def is_from_leadschilly(raw_body: bytes, headers: dict, secret: str) -> bool:
+    ts = headers.get("X-Leadschilly-Timestamp", "")
+    got = headers.get("X-Leadschilly-Signature", "").removeprefix("sha256=")
+    want = hmac.new(secret.encode(), ts.encode() + b"." + raw_body, hashlib.sha256).hexdigest()
+    fresh = ts.isdigit() and abs(time.time() - int(ts)) < 300
+    return fresh and hmac.compare_digest(got, want)`
+
+const linkCurl = `curl -X POST "https://my.leadschilly.com/api/in/si_YOUR_LINK_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "name": "Arjun Mehta", "phone": "9845012345", "project": "Aranya Heights", "_lc_id": "form-0001" }'`
+
+const linkHtml = `<form action="https://my.leadschilly.com/api/in/si_YOUR_LINK_KEY" method="post">
+  <input name="name" placeholder="Your name">
+  <input name="phone" placeholder="Mobile number" required>
+  <input name="_redirect" type="hidden" value="https://yourfirm.com/thank-you">
+  <input name="_lc_hp" type="text" style="display:none" tabindex="-1" autocomplete="off">
+  <button>Send</button>
+</form>`
+
+const events = [
+  ['lead.created', 'A new lead was added, from any source.', 'lead'],
+  ['lead.enquiry', 'An existing lead enquired again.', 'lead, enquiry'],
+  ['lead.assigned', 'A lead was assigned or reassigned.', 'lead, previous_assigned_to'],
+  ['lead.stage_changed', 'A lead moved to another stage.', 'lead, from_stage, to_stage, stage_name'],
+  ['lead.field_changed', 'A lead field changed.', 'lead, field, to'],
+  ['lead.tag_added', 'A tag was added to a lead.', 'lead, tag'],
+  ['form.submitted', 'One of your Leadschilly forms was submitted.', 'lead, form, form_name'],
+  ['message.received', 'A lead sent a message.', 'lead, message'],
+  ['task.created', 'A task or call-back was created.', 'lead, task'],
+  ['appointment.booked', 'A site visit or meeting was booked.', 'lead, appointment'],
+  ['appointment.rescheduled', 'An appointment moved.', 'lead, appointment'],
+  ['appointment.cancelled', 'An appointment was cancelled.', 'lead, appointment'],
+  ['appointment.confirmed', 'The lead confirmed an appointment.', 'lead, appointment'],
+  ['appointment.completed', 'An appointment was marked done.', 'lead, appointment'],
+  ['appointment.no_show', 'The lead didn’t turn up.', 'lead, appointment'],
+  ['call.missed', 'A lead’s call was missed.', 'lead'],
+  ['call.ended', 'A call with a lead ended.', 'lead'],
+]
+
+const toc = [
+  ['quick-start', 'Quick start'], ['auth', 'Authentication'], ['create-lead', 'Create a lead'], ['list-leads', 'List leads'],
+  ['lead-object', 'The lead object'], ['webhooks', 'Webhooks'], ['lead-links', 'Lead links for forms'],
+  ['no-code', 'Make, n8n and Zapier'], ['errors', 'Errors'], ['support', 'Support'],
+]
+---
+<Base title="Developers: Leadschilly API, Webhooks and Lead Links" description="Send leads into Leadschilly, read them back and get real-time events with signed webhooks. Leadschilly API reference and OpenAPI 3.1 spec." current="/developers/">
+  <section class="band">
+    <div class="band-inner bg-sky" style="padding: 64px 24px 72px;">
+      <div class="inner stack gap-20" style="max-width: 1100px; margin: 0 auto;">
+        <span class="eyebrow">Developers</span>
+        <h1 class="h1" style="font-size: clamp(38px, 4.6vw, 58px);">Leadschilly API</h1>
+        <p class="lead" style="max-width: 720px;">Send leads into Leadschilly from any system, read them back, and get every new lead, stage change and site visit as it happens. One API key per business, scoped to what it may do.</p>
+        <div class="btns" style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/openapi.json" download>Download the OpenAPI spec</a>
+          <a class="btn btn-outline" href={LINKS.login}>Get an API key</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap dev">
+    <nav class="dev-toc" aria-label="On this page">
+      <span class="dev-toc-head">On this page</span>
+      {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <div class="dev-body">
+      <h2 id="quick-start">Quick start</h2>
+      <ol>
+        <li>Sign in to <a href={LINKS.login}>my.leadschilly.com</a> as the business owner.</li>
+        <li>Open <b>Settings → Integrations → Make.com, n8n, Zapier &amp; API</b> and create an API key with the permission you need. The key starts <code>lc_live_</code> and is shown once: copy it somewhere safe.</li>
+        <li>Send your first lead. The <code>apikey</code> value below is Leadschilly’s public key: use it exactly as shown.</li>
+      </ol>
+      <pre><code>{curlCreate}</code></pre>
+      <p>The lead lands in your Inbox within seconds, is assigned by your Lead distribution rules, and your automations run on it, exactly as for a lead from Facebook or WhatsApp.</p>
+
+      <h2 id="auth">Authentication</h2>
+      <p>Every API call carries two headers:</p>
+      <table>
+        <tr><th>Header</th><th>What it is</th></tr>
+        <tr><td><code>x-api-key</code></td><td>Your business’s API key (<code>lc_live_…</code>). It decides which business the call acts on and what it may do. Keep it secret and only use it from a server.</td></tr>
+        <tr><td><code>apikey</code></td><td>Leadschilly’s public key, the same for everyone and not a secret: <code>{PUBLIC_KEY}</code></td></tr>
+      </table>
+      <p>Each API key has permissions. These are the ones the API uses today:</p>
+      <table>
+        <tr><th>Permission</th><th>Lets the key</th></tr>
+        <tr><td><code>leads:write</code></td><td>Create leads</td></tr>
+        <tr><td><code>leads:read</code></td><td>List leads</td></tr>
+      </table>
+      <p>Only the owner can create and revoke keys. Revoking works at once. The keys list shows when each key was last used.</p>
+
+      <h2 id="create-lead">Create a lead</h2>
+      <p class="endpoint"><span class="verb">POST</span> <code>{BASE}/rpc/api_create_lead</code> · needs <code>leads:write</code></p>
+      <p>Send one lead inside <code>{'{"lead": { … }}'}</code>. All fields are optional, but send a phone number whenever you have one: Leadschilly matches leads on the phone number, so a second enquiry from the same number is added to the existing lead instead of creating a duplicate.</p>
+      <table>
+        <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
+        <tr><td><code>name</code></td><td>string</td><td></td></tr>
+        <tr><td><code>phone</code></td><td>string</td><td>Any common format. 10-digit numbers without +91 are read as Indian.</td></tr>
+        <tr><td><code>email</code></td><td>string</td><td></td></tr>
+        <tr><td><code>source</code></td><td>string</td><td>Where it came from, shown on the lead and in reports. Default <code>api</code>.</td></tr>
+        <tr><td><code>attribution</code></td><td>object</td><td><code>campaign_name</code>, <code>adset_name</code>, <code>ad_name</code>, <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>.</td></tr>
+        <tr><td><code>project</code>, <code>budget</code>, <code>location</code>, <code>configuration</code>, <code>timeline</code>, <code>notes</code></td><td>string</td><td>Filled into the lead’s fields.</td></tr>
+        <tr><td><code>custom</code></td><td>object</td><td>Your own lead fields, by field key.</td></tr>
+        <tr><td><code>answers</code></td><td>object</td><td>Form answers, question → answer. Kept on the lead.</td></tr>
+      </table>
+      <p>Response:</p>
+      <pre><code>{createResponse}</code></pre>
+      <p><code>is_new</code> is <code>false</code> when the phone number already belonged to a lead; that lead’s enquiry count goes up and the <code>lead.enquiry</code> webhook fires instead of <code>lead.created</code>.</p>
+
+      <h2 id="list-leads">List leads</h2>
+      <p class="endpoint"><span class="verb">POST</span> <code>{BASE}/rpc/api_list_leads</code> · needs <code>leads:read</code></p>
+      <pre><code>{curlList}</code></pre>
+      <table>
+        <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
+        <tr><td><code>since</code></td><td>date-time</td><td>Only leads with activity at or after this time. Leave out for all leads.</td></tr>
+        <tr><td><code>max_rows</code></td><td>integer</td><td>1 to 500. Default 100.</td></tr>
+      </table>
+      <p>Returns an array of lead objects, newest first. Deleted leads are never returned. To keep a copy in sync, call it with <code>since</code> set to the time of your last call, or better, use webhooks.</p>
+
+      <h2 id="lead-object">The lead object</h2>
+      <p>The same shape is used by List leads and inside every webhook.</p>
+      <pre><code>{leadObject}</code></pre>
+
+      <h2 id="webhooks">Webhooks</h2>
+      <p>Webhooks send events to your server the moment they happen, so nothing needs to poll. Add an address in <b>Settings → Integrations → Make.com, n8n, Zapier &amp; API → Webhooks</b>, pick the events, and copy its secret (starts <code>whsec_</code>). The address must be <code>https</code>.</p>
+      <table>
+        <tr><th>Event</th><th>When</th><th><code>data</code> holds</th></tr>
+        {events.map(([e, w, d]) => <tr><td><code>{e}</code></td><td>{w}</td><td>{d}</td></tr>)}
+      </table>
+      <p>Subscribe to <code>*</code> to receive them all. Each delivery looks like this:</p>
+      <pre><code>{webhookBody}</code></pre>
+      <h3>Check that it came from Leadschilly</h3>
+      <p>The signature is the hex HMAC-SHA256 of <code>timestamp + "." + raw body</code>, keyed with your webhook secret (the whole string, including <code>whsec_</code>). Check it against the raw body, before parsing the JSON, and refuse old timestamps.</p>
+      <pre><code>{verifyNode}</code></pre>
+      <pre><code>{verifyPython}</code></pre>
+      <h3>Retries</h3>
+      <p>Answer with any 2xx status within 8 seconds. Any other answer, or none, is retried, waiting longer each time (about 2, 4, 8, 16 and 32 minutes), up to 6 tries in all. Settings shows each address’s last delivery, and <b>Send test</b> sends a sample event. Use the event <code>id</code> to ignore a delivery you’ve already handled.</p>
+
+      <h2 id="lead-links">Lead links for forms</h2>
+      <p>For website forms, landing pages and form builders, use a lead link instead of an API key: it can safely sit in a web page. Create one in <b>Settings → Integrations → Website forms</b>.</p>
+      <p class="endpoint"><span class="verb">POST</span> <code>https://my.leadschilly.com/api/in/si_…</code> · no key needed</p>
+      <pre><code>{linkCurl}</code></pre>
+      <p>It takes JSON, a normal form post or multipart, so a plain HTML form works too:</p>
+      <pre><code>{linkHtml}</code></pre>
+      <ul>
+        <li>A phone number is needed. Any other fields are kept on the lead as its form answers.</li>
+        <li><code>_redirect</code>: an https page to send the visitor to after a form post.</li>
+        <li><code>_lc_id</code>: your own id for the submission. A retry with the same id adds the lead once.</li>
+        <li><code>_lc_hp</code>: a hidden field for bots. Submissions that fill it are ignored.</li>
+        <li>Limits: 3 submissions per phone number in 10 minutes, and 20 a minute per link (answer <code>429</code>).</li>
+        <li>Answers: <code>{'{"ok": true, "status": "added"}'}</code>, or <code>received</code> when it is stored and being added.</li>
+      </ul>
+
+      <h2 id="no-code">Make, n8n and Zapier</h2>
+      <p>Use the tool’s HTTP request step with the URL, the two headers and the JSON body from <a href="#create-lead">Create a lead</a>. To act on Leadschilly events, point a webhook at the tool’s “custom webhook” trigger address.</p>
+
+      <h2 id="errors">Errors</h2>
+      <p>Errors come back as JSON with a <code>code</code> and a <code>message</code> in plain words.</p>
+      <table>
+        <tr><th>code</th><th>Meaning</th><th>What to do</th></tr>
+        <tr><td><code>28000</code></td><td>Missing or invalid API key.</td><td>Send it in <code>x-api-key</code>; check it hasn’t been revoked.</td></tr>
+        <tr><td><code>42501</code></td><td>The key lacks the permission for this call.</td><td>Create a key with <code>leads:write</code> or <code>leads:read</code>.</td></tr>
+        <tr><td>HTTP 401, “No API key found” or “Invalid API key”</td><td>The public <code>apikey</code> header is missing or mistyped.</td><td>Copy it from <a href="#auth">Authentication</a>.</td></tr>
+      </table>
+      <p>The full machine-readable reference, with every field, is the <a href="/openapi.json">OpenAPI 3.1 spec</a>. Import it into Postman, Insomnia or your code generator.</p>
+
+      <h2 id="support">Support</h2>
+      <p>Building something on Leadschilly? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or WhatsApp <a href={LINKS.whatsapp}>{SITE.whatsappDisplay}</a> with your business name and what you’re connecting.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dev { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-top: 48px; padding-bottom: 96px; max-width: 1100px; }
+  .dev-toc { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .dev-toc a { color: var(--ink-2); text-decoration: none; }
+  .dev-toc a:hover { color: var(--navy); }
+  .dev-toc-head { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ai); }
+  .dev-body { min-width: 0; font-size: 17px; line-height: 1.7; color: var(--ink); }
+  .dev-body h2 { font-size: 28px; line-height: 1.25; margin: 56px 0 16px; font-weight: 800; scroll-margin-top: 96px; }
+  .dev-body h2:first-child { margin-top: 0; }
+  .dev-body h3 { font-size: 20px; margin: 32px 0 12px; font-weight: 700; }
+  .dev-body p, .dev-body ul, .dev-body ol { margin: 0 0 18px; }
+  .dev-body ul, .dev-body ol { padding-left: 24px; }
+  .dev-body li { margin-bottom: 6px; }
+  .dev-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--panel); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  .dev-body pre { background: #1c1a3a; color: #eceaf7; border-radius: 14px; padding: 20px 22px; overflow-x: auto; margin: 0 0 20px; font-size: 14px; line-height: 1.6; }
+  .dev-body pre code { background: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; white-space: pre; }
+  .dev-body table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 15px; display: block; overflow-x: auto; }
+  .dev-body th, .dev-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .dev-body th { font-weight: 700; color: var(--ink-2); }
+  .endpoint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .verb { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700; color: #fff; background: var(--good); border-radius: 6px; padding: 2px 8px; }
+  @media (max-width: 900px) { .dev { grid-template-columns: 1fr; gap: 24px; } .dev-toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px 16px; } }
+</style>
