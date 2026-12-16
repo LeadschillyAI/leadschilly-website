@@ -53,9 +53,8 @@ export const LINKS = {
 
 export const NAV = [
   { href: '/how-it-works/', label: 'How it works' },
-  { href: '/#discipline', label: 'For owners' },
-  { href: '/ai-automation/', label: 'For companies' },
-  { href: '/pricing/', label: 'Pricing' },
+  { href: '/pricing/', label: 'Do it yourself' },
+  { href: '/ai-automation/', label: 'Done for you' },
   { href: '/blog/', label: 'Blog' },
   { href: '/developers/', label: 'Developers' },
 ]
