@@ -26,15 +26,15 @@ const faqs = [
   { q: 'What do you need from us?', a: 'Your project list with price ranges, the questions your best rep asks, admin access to your WhatsApp Business number and Meta ad account, and a 45-minute kickoff call.' },
 ]
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
-const service = { '@context': 'https://schema.org', '@type': 'Service', name: 'Leadschilly AI Sales Automation for builders and developers', provider: { '@id': `${SITE.url}/#organization` }, areaServed: 'IN', serviceType: 'Done-for-you AI sales automation for real estate developers and brokerages', description: 'Leadschilly sets up and runs AI sales automation for builders, developers and brokerages: every enquiry answered on WhatsApp in seconds, qualified, and booked for a site visit.' }
+const service = { '@context': 'https://schema.org', '@type': 'Service', name: 'Leadschilly AI Sales Automation for Real Estate', provider: { '@id': `${SITE.url}/#organization` }, areaServed: 'IN', serviceType: 'Done-for-you AI sales automation for real estate developers and brokerages', description: 'Leadschilly sets up and runs AI sales automation for builders, developers and brokerages: every enquiry answered on WhatsApp in seconds, qualified, and booked for a site visit.' }
 ---
-<Base title="AI Sales Automation for Builders and Developers, Done for You | Leadschilly" description="Leadschilly sets up and runs AI sales automation for your projects: every enquiry answered in seconds, qualified, and booked for a site visit. For builders, developers and brokerages. Ask for a price." schema={[faqSchema, service]} current="/ai-automation/">
+<Base title="AI Sales Automation for Real Estate, Done for You | Leadschilly" description="Leadschilly sets up and runs AI sales automation for your projects: every enquiry answered in seconds, qualified, and booked for a site visit. For builders, developers and brokerages. Ask for a price." schema={[faqSchema, service]} current="/ai-automation/">
 
   <section class="band">
     <div class="band-inner bg-sky" style="padding: 64px 24px 72px;">
       <div class="inner stack center gap-16">
         <p class="eyebrow">For builders, developers and brokerages</p>
-        <h1 class="h1" style="max-width: 960px;">AI Sales Automation for Builders, <span class="underline-orange">set up and run by Leadschilly.</span></h1>
+        <h1 class="h1" style="max-width: 960px;">AI Sales Automation for Real Estate, <span class="underline-orange">set up and run by Leadschilly.</span></h1>
         <p class="lead" style="max-width: 760px;">We put the AI sales agent on your projects, connect your lead sources, train your reps and keep it tuned every month. You get the outcomes. We do the work.</p>
         <div class="btns" style="justify-content: center; padding-top: 8px;">
           <a class="btn btn-lg btn-primary lift" href={askPrice}>Ask for a price</a>
