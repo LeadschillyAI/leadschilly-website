@@ -71,6 +71,26 @@ const blocks = [org, website, ...schema]
     var saved = null; try { saved = localStorage.getItem('lc_consent') } catch (e) {}
     if (saved === 'all') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' })
     dataLayer.push({ event: 'consent_ready', consent_choice: saved || 'none' })
+    // India (13 Dec 2026): analytics on by default until the visitor opts out; ad cookies still need "Accept all".
+    // Everywhere else: strict opt-in. Country comes from Cloudflare (/cdn-cgi/trace → loc=IN), remembered for the session.
+    window.lcCountry = null
+    ;(function () {
+      var c = null; try { c = sessionStorage.getItem('lc_country') } catch (e) {}
+      function apply(loc) {
+        window.lcCountry = loc
+        if (loc === 'IN' && !saved) {
+          gtag('consent', 'update', { analytics_storage: 'granted' })
+          dataLayer.push({ event: 'consent_update', consent_choice: 'india_default' })
+        }
+        document.dispatchEvent(new CustomEvent('lc:country', { detail: loc }))
+      }
+      if (c) return apply(c)
+      fetch('/cdn-cgi/trace').then(function (r) { return r.text() }).then(function (t) {
+        var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t); var loc = m ? m[1] : 'XX'
+        try { sessionStorage.setItem('lc_country', loc) } catch (e) {}
+        apply(loc)
+      }).catch(function () { apply('XX') })
+    })()
     ;(function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i; f.parentNode.insertBefore(j, f) })(window, document, 'script', 'dataLayer', GTM_ID)
     // Count the buttons that matter. No personal data: only which button, on which page.
     document.addEventListener('click', function (e) {
