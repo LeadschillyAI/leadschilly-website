@@ -1,0 +1,115 @@
+---
+// Done-for-you offer for builders, developers and larger brokerages. Outcomes first; price on request.
+// Every outcome here maps to a live feature. AI voice calling is tagged "coming soon" only.
+import Base from '../layouts/Base.astro'
+import { LINKS, SITE } from '../config'
+const askPrice = 'https://wa.me/918062178859?text=' + encodeURIComponent("Hi, I'd like a price for AI Sales Automation for my company")
+const outcomes = [
+  { n: 'Every enquiry answered in under a minute', t: 'Portal, ad, website and WhatsApp enquiries get a reply in seconds, at 11 pm and on Sundays. No lead waits for Monday.', c: 'magenta' },
+  { n: 'Only qualified buyers reach your sales team', t: 'Budget, location, size and timeline are asked and saved before a person picks up. Reps talk to buyers who are ready.', c: 'blue' },
+  { n: 'Site visits booked on the calendar, not promised on chat', t: 'The buyer picks a slot. Confirmations and reminders go out on their own. Fewer no-shows, more walk-ins per project.', c: 'orange' },
+  { n: 'Reps start each day with a plan', t: 'My Day lists who to call, who is overdue and who visits today. Managers see reply speed and visits per rep on the Team Board.', c: 'navy' },
+  { n: 'Ad spend that learns from site visits', t: 'Qualified, visited and booked go back to Meta, so your ads find more buyers like the ones who showed up, not more form-fillers.', c: 'magenta' },
+  { n: 'Nothing leaves when a rep leaves', t: 'Every chat, call and visit stays on the lead, in your account, in your name.', c: 'blue' },
+]
+const steps = [
+  { d: 'Week 1', h: 'We set it up', t: 'Your projects, price ranges and qualifying questions go into the AI. WhatsApp, portal emails, Meta lead ads and website forms are connected. Booking calendars for each project.' },
+  { d: 'Week 2', h: 'Your team goes live', t: 'Reps onboarded on the app, managers on the Team Board, the owner on the Cockpit. We watch the first hundred conversations with you.' },
+  { d: 'Every month', h: 'We keep it sharp', t: 'A monthly review of replies, visits and sources. Qualifying questions and ad feedback tuned to what is converting.' },
+]
+const faqs = [
+  { q: 'How is this priced?', a: 'A one-time setup fee plus a monthly subscription on the published Leadschilly plans. The setup fee depends on the number of projects and lead sources. Message us and we will quote within one working day.' },
+  { q: 'Is this a custom build?', a: 'No. It is Leadschilly, configured for your sales team by us. That is why it is live in two weeks, not six months, and why it keeps improving with every product release.' },
+  { q: 'Can our reps keep their phones and numbers?', a: 'Yes. WhatsApp runs on your business number through Meta. Calls go through your existing provider. Reps keep their phones.' },
+  { q: 'Which languages does the AI reply in?', a: 'English, Hindi, Hinglish (Hindi typed in English letters) and Kannada, in the language the buyer writes in.' },
+  { q: 'Does the AI make phone calls?', a: 'Not yet. AI voice calling is coming soon. Today the AI handles WhatsApp; your reps make the calls, with the chat and the buyer\'s answers in front of them.' },
+  { q: 'What do you need from us?', a: 'Your project list with price ranges, the questions your best rep asks, admin access to your WhatsApp Business number and Meta ad account, and a 45-minute kickoff call.' },
+]
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+const service = { '@context': 'https://schema.org', '@type': 'Service', name: 'Leadschilly AI Sales Automation for Real Estate', provider: { '@id': `${SITE.url}/#organization` }, areaServed: 'IN', serviceType: 'Done-for-you AI sales automation for real estate developers and brokerages', description: 'Leadschilly sets up and runs AI sales automation for builders, developers and brokerages: every enquiry answered on WhatsApp in seconds, qualified, and booked for a site visit.' }
+---
+<Base title="AI Sales Automation for Real Estate, Done for You | Leadschilly" description="Leadschilly sets up and runs AI sales automation for your projects: every enquiry answered in seconds, qualified, and booked for a site visit. For builders, developers and brokerages. Ask for a price." schema={[faqSchema, service]} current="/ai-automation/">
+
+  <section class="band">
+    <div class="band-inner bg-sky" style="padding: 64px 24px 72px;">
+      <div class="inner stack center gap-16">
+        <p class="eyebrow">For builders, developers and brokerages</p>
+        <h1 class="h1" style="max-width: 960px;">AI Sales Automation for Real Estate, <span class="underline-orange">set up and run by Leadschilly.</span></h1>
+        <p class="lead" style="max-width: 760px;">We put the AI sales agent on your projects, connect your lead sources, train your reps and keep it tuned every month. You get the outcomes. We do the work.</p>
+        <div class="btns" style="justify-content: center; padding-top: 8px;">
+          <a class="btn btn-lg btn-primary lift" href={askPrice}>Ask for a price</a>
+          <a class="btn btn-lg btn-white" href={LINKS.demo}>Book a 15-minute call</a>
+        </div>
+        <p class="small">Setup fee plus a monthly plan. Quote within one working day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 80px;">
+    <div class="wrap stack gap-40">
+      <div class="stack gap-12">
+        <h2 class="h2 measure">What your company gets</h2>
+        <p class="lead measure">Six outcomes, measured in your own numbers from week two.</p>
+      </div>
+      <div class="row">
+        {outcomes.map((o) => (
+          <div class={`card card-top accent-${o.c === 'navy' ? 'orange' : o.c}`}><h3>{o.n}</h3><p>{o.t}</p></div>
+        ))}
+      </div>
+      <p class="punch">Same projects. Same ad spend. More buyers at the site.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-inner bg-warm">
+      <div class="inner stack gap-40">
+        <h2 class="h2 measure">Live in two weeks. Tuned every month.</h2>
+        <div class="row">
+          {steps.map((s) => (
+            <div class="card card-white"><span class="tiny">{s.d}</span><h3>{s.h}</h3><p>{s.t}</p></div>
+          ))}
+        </div>
+        <p class="body measure">Built only on Leadschilly. If your team asks for something the product doesn't do yet, we say "coming soon" or no, and we don't bill you for a custom build that breaks on the next update.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack gap-40">
+      <div class="stack gap-12">
+        <h2 class="h2 measure">What the owner sees</h2>
+        <p class="lead measure">One screen, every morning, no asking around.</p>
+      </div>
+      <div class="row">
+        <div class="card card-grey"><span class="bar bar-magenta" aria-hidden="true"></span><h3>Reply speed by rep</h3><p>Who answers in minutes, who answers tomorrow. The AI's own first reply is in seconds.</p></div>
+        <div class="card card-grey"><span class="bar bar-blue" aria-hidden="true"></span><h3>Visits and bookings by project and source</h3><p>Which portal, which campaign and which project are producing site visits this week.</p></div>
+        <div class="card card-grey"><span class="bar bar-orange" aria-hidden="true"></span><h3>Cost per site visit</h3><p>Not cost per lead. The number that decides next month's ad budget.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-inner bg-panel">
+      <div class="inner stack gap-40">
+        <h2 class="h2" style="text-align: center;">Questions sales heads ask</h2>
+        <div class="row cols-2" style="gap: 16px;">
+          {faqs.map((f) => (<div class="faq-item"><h3>{f.q}</h3><p class="body" style="font-size: 15px;">{f.a}</p></div>))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 96px 16px;">
+    <div class="cta-block">
+      <div class="inner">
+        <h2>Tell us your projects. We'll quote in a day.</h2>
+        <p style="font-size: 18px; max-width: 640px;">Message us on WhatsApp with your number of projects and lead sources, or book a 15-minute call.</p>
+        <div class="btns" style="justify-content: center;">
+          <a class="btn btn-lg btn-primary lift" href={askPrice}>Ask for a price on WhatsApp</a>
+          <a class="btn btn-lg btn-ghost-light" href={LINKS.demo}>Book a 15-minute call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Base>
