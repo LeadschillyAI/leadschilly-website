@@ -3,6 +3,26 @@
 Owner: Claude (writer and reviewer). Approved by Deepanshu, 18 Dec 2026: "You only check the blog quality and approve. Don't wait for me."
 Calendar: `docs/blog/CALENDAR.md`. Posts: `src/content/blog/<slug>.md` (format in README.md).
 
+## North Star and targets (set 18 Dec 2026; Deepanshu: "Make the traffic on the website the North Star")
+**North Star:** monthly visits to leadschilly.com from Organic Search (Google, Bing) plus the "AI assistants" channel (ChatGPT, Perplexity, Gemini, Claude, Copilot), counted in GA4 property 340446040 with the "Leadschilly channels (with AI assistants)" grouping. Only real-estate-sales topics count; brand searches and off-topic queries are reported separately, not toward the target.
+Baseline (Fact: Search Console, 16 Aug-15 Nov 2026): 122 Google clicks in 3 months, 0 from real estate searches.
+
+| Month | Target visits (Estimate) | Leading signals |
+|---|---|---|
+| Jan 2027 | 150 | 90%+ of published articles indexed; 50+ real estate queries with impressions |
+| Feb 2027 | 400 | 150+ real estate queries with impressions; first AI-assistant visits |
+| Mar 2027 | 1,000 | 300+ queries; Leadschilly named in 2+ of the 20 AI-visibility questions |
+| Jun 2027 | 4,000 | needs ~90 articles at this pace plus 10+ quality sites linking to us |
+
+**Guardrail:** traffic must be the right people. If fewer than 0.5% of blog visits click Start free trial, Book a demo or WhatsApp in a month, shift the next month's topics toward problem and buying topics. Reviewed in every Monday brief; targets are reset each month against actuals.
+
+## Picking topics and keywords for traffic
+1. Audience test first: the searcher must be someone who sells property (broker, channel partner, developer sales or presales team, new agent). Topics that attract home buyers ("best areas to buy in Bengaluru") are out: their traffic never becomes a customer.
+2. Prefer keywords that are (a) searched in India, (b) winnable: question-style and long-tail phrases, or results where forums, thin listicles or old pages rank, and (c) able to support a Leadschilly growth section honestly.
+3. Mix every 10 articles: about 4 "Traffic" topics (wider searches professionals make: getting leads, scripts, marketing ideas, becoming an agent or channel partner, RERA steps) and 6 problem topics (lead response, site visits, WhatsApp, presales, lead sources).
+4. Clusters: every article belongs to a pillar; link it to the other published articles in the same pillar.
+5. From #31, the writer adds the next calendar rows itself, using these rules and Search Console queries that already show impressions but have no article yet.
+
 ## Who reads it, and the job of every article
 Readers: sales and presales heads at builders and developers, owners of channel-partner firms, and brokers/realtors. India first.
 Every article must (1) rank on Google and get quoted by ChatGPT, Perplexity, Gemini and Google AI answers for a problem real estate teams search, and (2) show the reader how to fix it by hand, then how Leadschilly helps them grow. Success = demos and trials, not visitors.
@@ -25,7 +45,7 @@ Length 1,200-1,800 words. Indian context: rupees, lakh/crore, BHK, RERA, 99acres
 
 ## Keywords
 One main keyword + 3-5 related. Main keyword in title, slug, description, first 100 words, one `##` heading. Variations used naturally. No stuffing: if a sentence reads awkwardly, the keyword goes. Until Google Keyword Planner is connected, check the keyword with a web search (autocomplete / People also ask / who ranks); if nobody searches it, swap to a better one from the same pillar and note it in the calendar.
-Internal links: 2+ to other Leadschilly pages (published articles, /how-it-works/, /ai-automation/, /pricing/) with descriptive words. 1-2 links to trusted outside sources.
+Internal links: 2+ to other Leadschilly pages, at least one to a published article in the same pillar where one exists (published articles, /how-it-works/, /ai-automation/, /pricing/) with descriptive words. 1-2 links to trusted outside sources.
 
 ## What Leadschilly may claim (live on leadschilly.com, 13-16 Dec 2026). Nothing else.
 - Replies to every new lead on WhatsApp in seconds, around the clock, on the firm's business number.
@@ -43,6 +63,11 @@ Internal links: 2+ to other Leadschilly pages (published articles, /how-it-works
 ## Never
 "CRM" for Leadschilly; GoHighLevel; BLR Realty; customer names, results, testimonials or numbers about Leadschilly; prices or plan names; the 30-day pilot; AI voice calls (coming soon); languages other than the four above; comparisons naming competitors; invented statistics, quotes or stories presented as real; copying any competitor's article structure or wording; WhatsApp to people who have not opted in (articles must advise consent).
 
+## AI search extras
+- Include at least one comparison table or numbered steps, and one clear definition sentence ("X is ...") the AI tools can lift.
+- Name entities fully at first mention (99acres, MagicBricks, Housing.com, RERA, Meta lead ads, WhatsApp Business API).
+- The site serves /llms.txt and /blog/rss.xml automatically; nothing to do per article.
+
 ## Review checklist (the reviewer must pass every line, or fix it, before draft becomes false)
 1. Answers the title in the first paragraph; useful to a sales head even if they never buy Leadschilly.
 2. Every outside fact has a working source; no number without one.
@@ -57,6 +82,6 @@ If an article cannot be fixed to pass by its publish time, keep `draft: true`, m
 
 ## Workflow
 - Writer run (daily 6:43 PM IST): if tomorrow's row is "Planned", write the article with `draft: true`, push to main, set row to "Drafted".
-- Reviewer run (daily 8:47 AM IST, a separate session that did not write it): for today's "Drafted" row, review against the checklist, fix, set `draft: false`, push, confirm the page loads on leadschilly.com/blog/<slug>/, set row to "Published <date>". Then append one log line to the project doc `claude/blog-log.md`.
-- Every 90 days: refresh articles with impressions but few clicks (better title/description, updated facts, `updatedDate`).
+- Reviewer run (daily 8:47 AM IST, a separate session that did not write it): for today's "Drafted" row, review against the checklist, fix, set `draft: false`, push, confirm the page loads on leadschilly.com/blog/<slug>/, set row to "Published <date>". Then: (a) add one contextual link to the new article from the most related older published article and push that too; (b) ping IndexNow with WebFetch: https://api.indexnow.org/indexnow?url=https://leadschilly.com/blog/<slug>/&key=c49fe8565645419b4d919f1b172d4e92 (Bing, Copilot and others; Google finds it through the sitemap). Then append one log line to the project doc `claude/blog-log.md`.
+- Every 30 days (first Monday): in Search Console, find articles ranking 8-20 for a query; add a section or FAQ answering that query and set updatedDate. Every 90 days: refresh articles with impressions but few clicks (better title/description, updated facts, `updatedDate`).
 - Slow down to 2 a week if two articles in a row are Held, or if under half of published articles are indexed by day 45.
