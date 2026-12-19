@@ -6,7 +6,7 @@ Rules: docs/blog/STANDARD.md. Keywords are estimates until checked; swaps are no
 | # | Publish date | Slug | Working title | Main keyword | Pillar | Main reader | Status | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | stop-losing-portal-leads-99acres-magicbricks | How to stop losing leads from 99acres, MagicBricks and Housing.com | real estate lead management | Lead sources | Both | Published 2026-12-18 | Title shortened to 'Real estate lead management: stop losing portal leads' |
-| 2 | 2026-12-20 | site-visit-no-shows | Site visit no-shows: 9 ways to get more buyers to turn up | site visit no show | Site visits | Both | Planned |  |
+| 2 | 2026-12-20 | site-visit-no-shows | Site visit no-shows: 9 ways to get more buyers to turn up | site visit no show | Site visits | Both | Drafted | Kept keyword (SERP is US rental forums and thin listicles: winnable); related: increase site visits real estate, show-up rate. Title shortened to "Site visit no-shows in real estate: 9 fixes" |
 | 3 | 2026-12-22 | whatsapp-templates-for-real-estate | 25 WhatsApp message templates for real estate, for every stage of the sale | whatsapp templates for real estate | WhatsApp | Both | Planned |  |
 | 4 | 2026-12-24 | how-to-get-real-estate-leads-india | How to get real estate leads in India: 12 sources compared | how to get real estate leads | Traffic | Brokers | Planned | Added 18 Dec for traffic |
 | 5 | 2026-12-26 | real-estate-lead-follow-up-schedule | A 7-day follow-up schedule for property leads that doesn't annoy buyers | real estate lead follow up | Lead response | Both | Planned |  |
