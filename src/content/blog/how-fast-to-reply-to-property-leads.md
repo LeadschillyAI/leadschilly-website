@@ -55,7 +55,7 @@ Budget, location, configuration and timeline. Ask them one or two at a time, not
 
 ### 3. Offer two specific visit slots
 
-"Would you like to visit?" invites a "maybe later". "Saturday at 11 am or Sunday at 4 pm?" invites a choice. Once the buyer picks one, confirm it with the location pin and send a reminder the day before.
+"Would you like to visit?" invites a "maybe later". "Saturday at 11 am or Sunday at 4 pm?" invites a choice. Once the buyer picks one, confirm it with the location pin and send a reminder the day before. Our guide to [site visit no-shows](/blog/site-visit-no-shows/) has a full reminder schedule and what to do when a buyer misses the slot.
 
 ### 4. Follow up on a schedule, not from memory
 
