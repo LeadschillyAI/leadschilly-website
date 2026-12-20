@@ -15,10 +15,10 @@ faqs:
     a: "Use WhatsApp for the confirmation itself, because the buyer can see the date, address and pin again whenever they need them. Use a call when a buyer has not replied to the evening-before reminder, or when the visit involves a long drive. Message only buyers who shared their number with you and agreed to be contacted."
   - q: "Do video calls or virtual tours reduce site visit no-shows?"
     a: "They help when used before the visit, not instead of it. A 15-minute video call with a buyer who lives far away, or who is still comparing several projects, tells you whether the visit is worth their trip. Buyers who have already seen the floor plan and the approach road on video are more likely to keep a visit they book afterwards."
-draft: true
+draft: false
 ---
 
-A site visit no-show is a buyer who agreed to a date and time to see a project and then did not turn up or reply. Most site visit no-shows come from four things you can fix: the visit was booked with the wrong buyer, booked too far ahead, confirmed with only one family member, or never reconfirmed. This guide shows how to fix each one.
+A site visit no-show is a buyer who agreed to a date and time to see a project and then did not turn up or reply. Most site visit no-shows come from four things you can fix: the visit was booked with the wrong buyer, booked too far ahead, confirmed with only one family member, or never reconfirmed.
 
 Every no-show costs you twice: the lead you paid for, and the slot your sales manager kept free. Below are the causes, 9 fixes, a reminder schedule you can copy, and a simple way to track no-shows each week.
 
@@ -75,7 +75,7 @@ A good schedule sends three messages before the visit and one after a miss. Each
 | About 2 hours before | Pin again, parking details, sales manager's name and number | Get them out of the door and to the right gate |
 | 30 minutes after a missed slot | Friendly note with two new slots | Rescue the visit |
 
-Two rules apply on WhatsApp. First, message only buyers who gave you their number and agreed to hear from you, and stop when they ask you to; WhatsApp's [Business Messaging Policy](https://business.whatsapp.com/policy) requires this. Second, if you use the WhatsApp Business Platform (the API), a free-form message can only go out within 24 hours of the buyer's last message; outside that [customer service window](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages) you must use a pre-approved template. So get your reminder templates approved before you need them.
+Two rules apply on WhatsApp. First, message only buyers who gave you their number and agreed to hear from you, and stop when they ask you to; WhatsApp's [Business Messaging Policy](https://whatsappbusiness.com/policy/) requires this. Second, if you use the WhatsApp Business Platform (the API), a free-form message can only go out within 24 hours of the buyer's last message; outside that [customer service window](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages) you must use a pre-approved template. So get your reminder templates approved before you need them.
 
 ## How do you track site visit no-shows every week?
 
@@ -95,7 +95,7 @@ Leadschilly is the AI sales team for real estate firms: it answers every lead on
 
 - **Builders and developers:** see visits per rep on the Team Board and cost per site visit by source, and send site visit and booking outcomes back to Meta so your ads learn which buyers actually show up. We can set it up and run it for you with [AI Sales Automation for Real Estate](/ai-automation/).
 - **Channel partners:** book and remind buyers before the developer's team does, and keep every buyer's history with your firm when a rep moves on. [Start a free 14-day trial](https://my.leadschilly.com/start?utm_source=blog&utm_campaign=site-visit-no-shows), no card needed.
-- **Brokers and realtors:** spend your weekend on visits that happen, not on calling buyers who went quiet. See [how it works](/how-it-works/).
+- **Brokers and realtors:** spend your weekend on buyers who have confirmed their visit, not on chasing buyers who went quiet. See [how it works](/how-it-works/).
 
 Want to see the booking and reminder flow on your own leads? [Book a 30-minute demo](https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=blog&utm_campaign=site-visit-no-shows).
 
