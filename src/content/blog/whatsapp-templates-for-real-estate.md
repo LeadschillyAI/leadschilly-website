@@ -14,8 +14,8 @@ faqs:
   - q: "How many WhatsApp follow-ups should I send to a property lead who goes quiet?"
     a: "Three or four spread over two weeks is plenty for most buyers: the next day, day 3, day 7 and day 14, each with something new such as a matching option, a floor plan or a visit slot. Every marketing message should carry an easy way to opt out. After that, move the lead to a monthly update list if they agreed to it."
   - q: "Should real estate WhatsApp messages be in English, Hindi or Hinglish?"
-    a: "Reply in the language the buyer used. Many buyers in Indian cities write in Hinglish, and a reply that matches feels personal rather than automated. On the WhatsApp Business Platform, each language version of a template is submitted and approved on its own, so keep English and Hinglish versions of your most used templates ready."
-draft: true
+    a: "Reply in the language the buyer used. If a buyer writes in Hinglish, a Hinglish reply feels personal rather than automated. On the WhatsApp Business Platform, each language version of a template is a separate template with its own review and status, so keep English and Hinglish versions of your most used templates ready."
+draft: false
 ---
 
 WhatsApp templates for real estate are ready-made messages your team sends at each stage of a sale: the first reply to an enquiry, qualifying questions, site visit booking and reminders, follow-ups and booking paperwork. Below are 25 you can copy, each marked with how you can send it: as a normal reply, or as a Meta-approved utility or marketing template.
@@ -24,7 +24,7 @@ That label matters more than the wording. A good message sent the wrong way eith
 
 ## What is a WhatsApp template, and when do you need one?
 
-A WhatsApp template is a message format that Meta has reviewed and approved, which a business on the WhatsApp Business Platform (the API) must use to start or restart a conversation. Inside a 24-hour customer service window, which opens each time the buyer messages you, you can send any free-form reply. Outside it, only an approved template goes through ([Meta for Developers](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages)).
+A WhatsApp template is a message format that Meta has reviewed and approved, which a business on the WhatsApp Business Platform (the WhatsApp Business API) must use to start or restart a conversation. Inside a 24-hour customer service window, which opens when the buyer messages or calls you and resets with each new message, you can send any free-form reply. Outside it, only an approved template goes through ([Meta for Developers](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages)).
 
 Meta sorts templates into three categories ([template categorization](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization)):
 
@@ -43,7 +43,7 @@ On the free WhatsApp Business app there are no templates to approve. You save up
 
 The first reply should thank the buyer, say who you are and ask one easy question. Speed matters more than polish here, as we covered in [how fast to reply to property leads](/blog/how-fast-to-reply-to-property-leads/).
 
-**1. Portal or website enquiry** (utility template, if the buyer agreed to WhatsApp contact)
+**1. Portal or website enquiry from 99acres, MagicBricks, Housing.com or your site** (utility template, if the buyer agreed to WhatsApp contact)
 > Hi {{name}}, this is {{agent_name}} from {{firm_name}}. Thank you for your enquiry about {{project_name}}. To share the right options, may I know your budget range and whether you need a 2 BHK or 3 BHK?
 
 **2. Missed call** (utility template)
@@ -142,8 +142,8 @@ Approval is quick when each template has one clear job and its category matches 
 2. **Keep utility templates plain.** No offers, no "limited units left". One promotional line turns it into marketing.
 3. **One job per template.** A reminder reminds; it does not also pitch a second project.
 4. **Give sample values** for every variable when you submit, so the reviewer sees a real message.
-5. **Name your firm and the rep.** Buyers block messages from numbers they don't recognise.
-6. **Submit each language separately.** Your Hinglish version is its own template.
+5. **Name your firm and the rep.** A buyer who can't tell who is writing is more likely to ignore or block the message.
+6. **Submit each language separately.** Each language version is its own template with its own review ([templates overview](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)), so your Hinglish version needs its own submission.
 7. **Watch replies and blocks per template.** Rewrite or retire any template buyers ignore or block.
 
 ## How Leadschilly helps builders, channel partners and realtors grow
@@ -156,4 +156,4 @@ Leadschilly is the AI sales team for real estate firms: it answers every lead on
 
 Want to see these conversations run on your own leads? [Book a 30-minute demo](https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=blog&utm_campaign=whatsapp-templates-for-real-estate).
 
-*Sources: Meta for Developers, WhatsApp Business Platform: Send messages (customer service window), Template categorization, and Pricing; WhatsApp Help Center, How to use quick replies; WhatsApp Business Messaging Policy.*
+*Sources: Meta for Developers, WhatsApp Business Platform: Send messages (customer service window), Templates overview, Template categorization, and Pricing; WhatsApp Help Center, How to use quick replies; WhatsApp Business Messaging Policy.*
