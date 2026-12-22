@@ -75,7 +75,7 @@ A good schedule sends three messages before the visit and one after a miss. Each
 | About 2 hours before | Pin again, parking details, sales manager's name and number | Get them out of the door and to the right gate |
 | 30 minutes after a missed slot | Friendly note with two new slots | Rescue the visit |
 
-Two rules apply on WhatsApp. First, message only buyers who gave you their number and agreed to hear from you, and stop when they ask you to; WhatsApp's [Business Messaging Policy](https://whatsappbusiness.com/policy/) requires this. Second, if you use the WhatsApp Business Platform (the API), a free-form message can only go out within 24 hours of the buyer's last message; outside that [customer service window](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages) you must use a pre-approved template. So get your reminder templates approved before you need them.
+Two rules apply on WhatsApp. First, message only buyers who gave you their number and agreed to hear from you, and stop when they ask you to; WhatsApp's [Business Messaging Policy](https://whatsappbusiness.com/policy/) requires this. Second, if you use the WhatsApp Business Platform (the API), a free-form message can only go out within 24 hours of the buyer's last message; outside that [customer service window](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages) you must use a pre-approved template. So get your reminder templates approved before you need them; our [WhatsApp templates for real estate](/blog/whatsapp-templates-for-real-estate/) give copy-ready confirmation and reminder messages, each marked utility or marketing.
 
 ## How do you track site visit no-shows every week?
 
