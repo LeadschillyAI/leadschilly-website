@@ -15,14 +15,14 @@ faqs:
     a: "They can be, if you treat them differently. Meta lead ads fill in the form from details people already shared with Facebook, so leads are cheap and quick but some barely remember enquiring. Reply within minutes, ask budget, location, configuration and timeline before calling, and judge the campaign by site visits rather than by the number of forms."
   - q: "Do I need RERA registration before generating leads as an agent?"
     a: "If you facilitate the sale or purchase of property in a RERA-registered project, the RERA Act, 2016 requires you to register as a real estate agent with your state's authority first. Have the registration in place before approaching developers for tie-ups, and show your RERA number on ads, listings and your Google Business Profile so buyers can check it."
-draft: true
+draft: false
 ---
 
 You get real estate leads in India from three kinds of source: paid (property portals such as 99acres, MagicBricks and Housing.com, Meta lead ads, Google Search ads), free (a Google Business Profile, your website, video walkthroughs) and relationships (referrals, developer tie-ups, co-broking). The best mix is the one with the lowest cost per site visit, not the cheapest lead.
 
 Most guides on how to get real estate leads stop at a list. This one compares 12 sources side by side, shows which to start with at each budget, and gives you a 30-day test to find out which ones actually bring buyers to a site.
 
-## What are the main ways to get real estate leads in India?
+## How to get real estate leads in India: what are the main sources?
 
 A real estate lead is a person who has shared their contact details and shown interest in buying, selling or renting a property through you. In India, leads come from 12 common sources, and they differ far more in buyer intent and effort than in how many leads they produce.
 
@@ -102,15 +102,15 @@ Use this plan to test any new source. It works with a spreadsheet.
 
 Avoid any source where the buyer never asked to hear from you. These shortcuts look cheap and cost you later.
 
-- **Bought databases.** India's Digital Personal Data Protection Act, 2023 expects consent that is free, specific, informed and unambiguous for the purpose it is used. A list bought from a data seller rarely carries consent to hear from you.
-- **Promotional cold calls from ordinary mobile numbers.** TRAI's rules put promotional calls on the 140 number series. In its February 2025 amendment, TRAI said an unregistered sender's telecom resources can be barred for 15 days on a first violation and disconnected for a year on a repeat.
+- **Bought databases.** India's Digital Personal Data Protection Act, 2023 says consent must be free, specific, informed, unconditional and unambiguous, for a specified purpose. A list bought from a data seller rarely carries consent to hear from you.
+- **Promotional cold calls from ordinary mobile numbers.** TRAI's rules put promotional calls on the 140 number series. In its February 2025 amendment, TRAI said a sender found violating the rules can have outgoing services on all its telecom resources barred for 15 days, and for later violations disconnected for a year and blacklisted.
 - **WhatsApp blasts to people who never opted in.** WhatsApp's [Business Messaging Policy](https://business.whatsapp.com/policy) expects you to message only people who gave you their number and agreed to hear from you.
 
 Also keep your RERA registration current. Section 9 of the RERA Act, 2016 says no real estate agent shall facilitate the sale or purchase of property in a registered project without registering. Show the number on your ads and profiles.
 
 ## How Leadschilly helps builders, channel partners and realtors grow
 
-Leadschilly is the AI sales team for real estate firms: it answers every lead on WhatsApp, qualifies the buyer and books the site visit. Whichever sources you choose, it makes the 30-day test above run on its own. Portal enquiry emails, Meta lead ads, website forms, WhatsApp and missed calls land in one inbox. Every new lead gets a WhatsApp reply in seconds, day or night, and is asked budget, configuration, location and timeline before a rep calls. Each lead carries its source and outcome, so cost per site visit by source is there without a spreadsheet.
+Leadschilly is the AI sales team for real estate firms: it answers every lead on WhatsApp, qualifies the buyer and books the site visit. Whichever sources you choose, it does the tracking in the 30-day test above for you. Portal enquiry emails, Meta lead ads, website forms, WhatsApp and missed calls land in one inbox. Every new lead gets a WhatsApp reply in seconds, day or night, and is asked budget, configuration, location and timeline before a rep calls. Each lead carries its source and outcome, so cost per site visit by source is there without a spreadsheet.
 
 - **Builders and developers:** see which portals and campaigns bring buyers who show up, and send qualified, site visit, booked and junk outcomes back to Meta so your ads look for more buyers like the ones who visited. We can set it up and run it for you with [AI Sales Automation for Real Estate](/ai-automation/).
 - **Channel partners:** add a new lead source without adding a person to answer it, and keep every buyer's history with your firm when a rep leaves. [Start a free 14-day trial](https://my.leadschilly.com/start?utm_source=blog&utm_campaign=how-to-get-real-estate-leads-india), no card needed.
