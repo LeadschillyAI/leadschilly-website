@@ -77,7 +77,7 @@ Run this every Monday. It works with a spreadsheet, and it is the fastest way to
 
 ### A worked example in rupees
 
-Here is an illustration, not real data. Say you spend ₹1,50,000 a month on a portal package and get 120 enquiries. That is ₹1,250 per lead. If 30 of those never get a reply, you have paid ₹37,500 for leads nobody spoke to. And if the package brings 6 site visits, your real cost is ₹25,000 per site visit. That is the number to compare portals on, and the one the audit helps you reduce.
+Here is an illustration, not real data. Say you spend ₹1,50,000 a month on a portal package and get 120 enquiries. That is ₹1,250 per lead. If 30 of those never get a reply, you have paid ₹37,500 for leads nobody spoke to. And if the package brings 6 site visits, your real cost is ₹25,000 per site visit. That is the number to compare portals on, and the one the audit helps you reduce. To weigh portals against Meta ads, referrals and the other ways brokers find buyers, see our comparison of [12 sources of real estate leads in India](/blog/how-to-get-real-estate-leads-india/).
 
 ## How Leadschilly helps builders, channel partners and realtors grow
 
