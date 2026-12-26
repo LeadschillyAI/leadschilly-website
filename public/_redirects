@@ -12,12 +12,10 @@
 # Old pages with a clear new home
 /tos/                                  /terms/  301
 /tos                                   /terms/  301
-/contact/                              /#demo  301
-/contact  /#demo  301
-/contact-us/                           /#demo  301
-/contact-us  /#demo  301
-/leadschilly-about-us-page/            /       301
-/leadschilly-about-us-page  /  301
+/contact/                              /contact-us/  301
+/contact  /contact-us/  301
+/leadschilly-about-us-page/            /about-us/  301
+/leadschilly-about-us-page  /about-us/  301
 /usecase-realestate-sales-teams/       /#who   301
 /usecase-realestate-sales-teams  /#who  301
 /use-cases/                            /#who   301

@@ -1,0 +1,20 @@
+---
+// About page. Only live features and confirmed company facts here.
+import Legal from '../layouts/Legal.astro'
+import { SITE, LINKS } from '../config'
+---
+<Legal title="About us" description="Leadschilly is the AI sales team for real estate firms, built in Bengaluru by Leadschilly Technologies Pvt. Ltd. See what we do and who we work with.">
+  <h1 class="h2" style="margin-bottom: 16px;">About Leadschilly</h1>
+  <p>Leadschilly is the AI sales team for real estate firms. It answers every property lead on WhatsApp in seconds, asks what a good sales rep would ask, and books the site visit, so your reps spend their time closing.</p>
+  <h2>Who we work with</h2>
+  <p>Real estate brokers, channel partners, consultants and developer sales teams, starting in Bengaluru and across India.</p>
+  <h2>What we sell</h2>
+  <ul>
+    <li><strong>Do it yourself:</strong> a monthly software subscription with a free 14-day trial. See <a href="/pricing/">plans and prices</a>.</li>
+    <li><strong>Done for you:</strong> <a href="/ai-automation/">AI Sales Automation for Real Estate</a>, set up for builders and companies by our team.</li>
+  </ul>
+  <p>Leadschilly is software delivered online. Nothing is shipped.</p>
+  <h2>The company</h2>
+  <p>Leadschilly is run by {SITE.legalName}, registered in India (CIN {SITE.cin}), at {SITE.address}.</p>
+  <p><a href="/contact-us/">Contact us</a> or <a href={LINKS.demo}>book a video call</a>.</p>
+</Legal>
