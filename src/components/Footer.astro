@@ -24,6 +24,12 @@ const year = new Date().getFullYear()
         <a href={LINKS.whatsapp}>WhatsApp {SITE.whatsappDisplay}</a>
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </div>
+      <div style="flex: 0 1 120px;">
+        <span class="footer-head">Follow us</span>
+        <a href="https://www.instagram.com/leadschilly/">Instagram</a>
+        <a href="https://www.facebook.com/leadschilly/">Facebook</a>
+        <a href="https://www.linkedin.com/company/leadschilly-com">LinkedIn</a>
+      </div>
       <div style="flex: 1 1 200px;">
         <span class="footer-head">Legal</span>
         {LEGAL.map((l) => <a href={l.href}>{l.label}</a>)}
