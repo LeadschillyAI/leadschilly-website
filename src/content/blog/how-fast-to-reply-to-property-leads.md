@@ -59,7 +59,7 @@ Budget, location, configuration and timeline. Ask them one or two at a time, not
 
 ### 4. Follow up on a schedule, not from memory
 
-Decide your follow-up rhythm once and apply it to every lead: the same day, the next day, day 3 and day 7. Each message should carry something useful, such as a price sheet, a floor plan or a new visit slot.
+Decide your follow-up rhythm once and apply it to every lead: the same day, the next day, day 3 and day 7. Each message should carry something useful, such as a price sheet, a floor plan or a new visit slot. For a day-by-day plan with what to send at each touch, see our [7-day real estate lead follow-up schedule](/blog/real-estate-lead-follow-up-schedule/).
 
 ### 5. Measure your first-reply time every week
 
