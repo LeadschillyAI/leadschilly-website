@@ -24,6 +24,7 @@ export const SITE = {
   sameAs: [
     'https://www.linkedin.com/company/leadschilly-com',
     'https://www.facebook.com/leadschilly/',
+    'https://www.instagram.com/leadschilly/',
     'https://x.com/leadschilly',
   ],
 }
