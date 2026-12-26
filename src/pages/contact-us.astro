@@ -1,0 +1,23 @@
+---
+// Contact page. Payment gateways (Cashfree) need a page with the registered name, one email and a phone number.
+import Legal from '../layouts/Legal.astro'
+import { SITE, LINKS } from '../config'
+---
+<Legal title="Contact us" description="Contact Leadschilly Technologies Pvt. Ltd. in Bengaluru by phone, WhatsApp or email, or book a video call with our sales team.">
+  <h1 class="h2" style="margin-bottom: 16px;">Contact us</h1>
+  <p>Questions about Leadschilly, your account, a payment or a refund? Reach us any of these ways.</p>
+  <ul>
+    <li><strong>Phone:</strong> <a href={`tel:${SITE.phoneIntl}`}>{SITE.whatsappDisplay}</a></li>
+    <li><strong>WhatsApp:</strong> <a href={LINKS.whatsapp}>{SITE.whatsappDisplay}</a></li>
+    <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+    <li><strong>Sales:</strong> <a href={LINKS.demo}>Book a video call</a></li>
+  </ul>
+  <h2>Registered business</h2>
+  <p>
+    {SITE.legalName}<br>
+    {SITE.address}, Karnataka, India<br>
+    CIN {SITE.cin}<br>
+    GSTIN {SITE.gstin}
+  </p>
+  <p>See also our <a href="/refund-policy/">refund policy</a>, <a href="/terms/">terms</a> and <a href="/privacy-policy/">privacy policy</a>.</p>
+</Legal>
