@@ -14,10 +14,10 @@ faqs:
   - q: "What should I say to a lead who has gone quiet?"
     a: "Skip 'just checking in'. Give the buyer something new and a question that takes five seconds to answer: a new option in their budget, a payment plan, or two visit slots. Make saying no easy too, for example 'Still looking, or have you found something? Either answer helps.' A clear no is better than a lead you keep chasing."
   - q: "Is it legal to keep calling a property lead who doesn't answer?"
-    a: "Calls and SMS about a buyer's own written or online enquiry are treated as part of that enquiry for a limited time; TRAI's 2026 amendment sets that at seven days. After that, keep calling only buyers who replied or gave recorded consent, and respect DND. On WhatsApp, message only people who opted in and stop when they ask. Check the details with your telecom provider."
+    a: "TRAI's 2026 amendment lets you send commercial calls and SMS based on a buyer's own written or online enquiry for seven days from that enquiry, if you keep a record of it. After that, keep calling only buyers who replied or gave recorded consent, and respect DND. On WhatsApp, message only people who opted in and stop when they ask. Check the details with your telecom provider."
   - q: "How should you follow up after a site visit?"
     a: "Message the same day with what you promised on site, such as the cost sheet for the unit they saw. Two days later, offer to answer the family's questions or set up a short video call. Around day five, call to ask what is stopping a decision. After the visit, each follow-up should move toward a booking or a clear no."
-draft: true
+draft: false
 ---
 
 A good real estate lead follow up schedule contacts a new buyer about six times over seven days: a WhatsApp reply and a call on day 0, then one touch every day or two, each carrying something new, with rest days in between. On day 7 you close the loop politely and move the lead to a slower list.
