@@ -1,0 +1,250 @@
+---
+// The live demo chat (Brief #226): a visitor plays a buyer of a made-up firm, the same AI every business gets answers, and the
+// owner's side fills in beside it. It talks only to my.leadschilly.com/api/demo; no WhatsApp number is involved and nothing is sent
+// to a phone. Past the day's limits, switched off or not answering, it plays the written conversation below instead, and says so.
+import Base from '../layouts/Base.astro'
+import { LINKS } from '../config'
+const api = import.meta.env.PUBLIC_DEMO_API ?? 'https://my.leadschilly.com/api/demo'
+const openers = ['3 BHK in Whitefield, around 1.2 Cr', 'Do you have villas?', 'Are you a real person?']
+const trial = LINKS.trial.replace('utm_campaign=free_trial', 'utm_campaign=live_demo')
+---
+<Base title="Talk to the AI sales team now: a live demo | Leadschilly" description="Play a home buyer and chat with the AI sales team of a made-up firm. Watch the lead card, the score and the site visit fill in on the owner's side.">
+  <section class="band"><div class="band-inner bg-sky try-band"><div class="inner stack gap-24">
+    <div class="stack gap-12 measure">
+      <h1 class="h2">Talk to the AI sales team now</h1>
+      <p class="lead">You play the buyer. Ask about a home, and watch what the owner sees.</p>
+      <p class="small" id="try-note">This is a demo of a made-up firm: no real homes, prices or bookings. It runs only on this page; nothing is sent to your phone.</p>
+    </div>
+    <div class="try-grid" id="try" data-api={api}>
+      <section class="try-chat" aria-label="Chat with Demo Realty">
+        <header class="try-head"><span class="avatar" aria-hidden="true">DR</span><div><b>Demo Realty</b><span id="try-status">AI assistant · online</span></div><span class="try-tag" id="try-tag">Demo</span></header>
+        <div class="try-log" id="try-log" role="log" aria-live="polite" tabindex="0" aria-label="Messages">
+          <div class="tm them">Hi! I'm Aria, the AI assistant at Demo Realty, a made-up firm. Ask me about a home in Bengaluru, the way your buyers would. What are you looking for?</div>
+        </div>
+        <a class="try-peek" id="try-peek" href="#owner" hidden></a>
+        <div class="try-picks" id="try-picks">{openers.map((o) => <button type="button">{o}</button>)}</div>
+        <form class="try-form" id="try-form" autocomplete="off">
+          <label class="sr-only" for="try-text">Your message</label>
+          <input id="try-text" name="text" maxlength="500" placeholder="Message" enterkeyhint="send">
+          <button type="submit" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg></button>
+        </form>
+        <p class="try-foot">Please don't type a phone number or other private details here. Chats are deleted after 7 days.</p>
+      </section>
+      <section class="try-owner" id="owner" aria-label="What the owner sees" aria-live="polite">
+        <h2 class="h3">What the owner sees</h2>
+        <div class="to-card" id="to-lead">
+          <div class="to-top"><b id="to-name">Waiting for a lead</b><span class="to-score" id="to-score" hidden></span></div>
+          <dl id="to-fields">
+            {[['configuration', 'Looking for'], ['location', 'Area'], ['budget', 'Budget'], ['timeline', 'When'], ['project', 'Project']].map(([k, l]) => <div data-k={k}><dt>{l}</dt><dd>Not known yet</dd></div>)}
+          </dl>
+        </div>
+        <div class="to-card to-book" id="to-book"><span class="to-label">Calendar</span><p>No visit yet</p></div>
+        <div class="to-card" id="to-brief"><span class="to-label">Tomorrow's morning brief</span><p>Nothing to report yet</p></div>
+      </section>
+    </div>
+  </div></div></section>
+
+  <section class="section" id="get" style="padding: 72px 0;"><div class="wrap try-get">
+    <div class="stack gap-16">
+      <h2 class="h2">Get this for my firm</h2>
+      <p class="body">Start the free 14-day trial and set it up with your own projects, or leave your number and we'll contact you.</p>
+      <div class="btns"><a class="btn btn-lg btn-primary" id="try-trial" href={trial}>Start your free 14-day trial</a></div>
+    </div>
+    <form class="card card-raised" id="lead-form" novalidate>
+      <h3>Or leave your details</h3>
+      <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required></label>
+      <label>Firm (optional)<input name="firm" autocomplete="organization" maxlength="120"></label>
+      <label class="tick"><input type="checkbox" name="consent" required><span>Leadschilly may contact me about this on WhatsApp or by phone. See the <a href="/privacy-policy/">privacy policy</a>.</span></label>
+      <p class="form-err" id="lead-err" role="alert" hidden></p>
+      <button class="btn btn-outline" type="submit">Contact me</button>
+      <p id="lead-done" role="status" hidden>Thank you. The Leadschilly team will contact you.</p>
+    </form>
+  </div></section>
+</Base>
+
+<style is:global>
+  .try-band.band-inner { padding: 48px 24px 56px; }
+  .try-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .try-chat { background: #fff; border-radius: 24px; box-shadow: var(--shadow-float); overflow: hidden; display: flex; flex-direction: column; }
+  .try-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .try-head > div { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
+  .try-head > div span { font-size: 12px; color: var(--good-ink); }
+  .try-tag { font-size: 12px; font-weight: 700; color: var(--attn-ink); background: var(--attn-soft); border-radius: 999px; padding: 4px 10px; }
+  .try-log { height: 380px; overflow-y: auto; background: var(--panel); padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; overscroll-behavior: contain; }
+  .tm { max-width: 84%; padding: 8px 12px; border-radius: 14px; white-space: pre-line; overflow-wrap: anywhere; box-shadow: 0 1px 1px rgba(28, 26, 58, .08); }
+  .tm.them { align-self: flex-start; background: #fff; border-top-left-radius: 4px; }
+  .tm.me { align-self: flex-end; background: #dcf3e6; border-top-right-radius: 4px; }
+  .tm .meta { display: block; text-align: right; font-size: 11px; color: var(--ink-2); }
+  .tm .meta.read::after { content: ' ✓✓'; color: var(--ai); }
+  .tm .meta.sent::after { content: ' ✓'; }
+  .tm.sys { align-self: center; text-align: center; background: var(--attn-soft); color: var(--attn-ink); font-size: 13px; box-shadow: none; max-width: 94%; }
+  .tm.dots { width: 58px; height: 38px; position: relative; }
+  .tm.dots::after { content: ''; position: absolute; left: 14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--ink-3); box-shadow: 11px 0 var(--ink-3), 22px 0 var(--ink-3); animation: try-dots 1s infinite alternate; }
+  @keyframes try-dots { from { opacity: .35; } to { opacity: 1; } }
+  .try-peek { display: none; }
+  .try-picks { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px 0; }
+  .try-picks:empty { display: none; }
+  .try-picks button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--ai); background: #fff; color: var(--ai); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .try-form { display: flex; gap: 8px; padding: 10px 12px; }
+  .try-form input { flex: 1; min-width: 0; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
+  .try-form button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--navy); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .try-form button:disabled, .try-picks button:disabled { opacity: .55; cursor: default; }
+  .try-foot { padding: 0 16px 14px; font-size: 12px; color: var(--ink-2); }
+  .try-owner { display: flex; flex-direction: column; gap: 14px; }
+  .to-card { background: #fff; border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow-card); }
+  .to-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 18px; }
+  .to-score { font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; background: var(--attn-soft); color: var(--attn-ink); white-space: nowrap; }
+  .to-score.hot { background: var(--good-soft); color: var(--good-ink); }
+  .to-card dl { margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .to-card dt, .to-label { font-size: 13px; color: var(--ink-2); }
+  .to-card dd { margin: 0; font-weight: 700; color: var(--ink-3); }
+  .to-card .known dd { color: var(--ink); }
+  .to-card p { font-weight: 600; margin-top: 4px; }
+  .to-book.done { background: var(--good-soft); color: var(--good-ink); }
+  .to-new { animation: to-new .8s ease; }
+  @keyframes to-new { from { background: #cfeaff; } }
+  .try-get { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 40px; align-items: start; }
+  #lead-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  #lead-form label > input:not([type=checkbox]) { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
+  #lead-form .tick { flex-direction: row; font-weight: 400; gap: 10px; }
+  #lead-form .tick input { width: 22px; height: 22px; flex: none; }
+  .form-err { color: #b3261e; font-weight: 600; font-size: 14px; }
+  @media (max-width: 860px) {
+    .try-grid, .try-get { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .try-band.band-inner { padding: 28px 12px 36px; border-radius: 28px; }
+    .try-log { height: min(380px, 48vh); }
+    .try-peek:not([hidden]) { display: flex; align-items: center; min-height: 44px; padding: 6px 16px; background: var(--ai-soft); color: var(--ai); font-size: 14px; font-weight: 600; text-decoration: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .to-new, .tm.dots::after { animation: none; } }
+</style>
+
+<script>
+  type Owner = { card: Record<string, string>; score: number; heat: string; booked: { text: string; item: string | null } | null; brief: string | null }
+  type Msg = { from: 'me' | 'them' | 'sys'; text: string }
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+  const api = $('try').dataset.api!, log = $('try-log'), picks = $('try-picks'), form = $<HTMLFormElement>('try-form'), box = $<HTMLInputElement>('try-text')
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let token: string | null = null, msgs: Msg[] = [], owner: Owner | null = null, buttons: string[] = [], over = false, busy = false
+  const track = (event: string) => { const w = window as unknown as { dataLayer?: unknown[] }; (w.dataLayer ??= []).push({ event, page_path: location.pathname }) }
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+  const source = () => Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^utm_(source|medium|campaign)$/.test(k)).map(([k, v]) => [k, v.slice(0, 80)]))
+  const keep = () => { try { sessionStorage.setItem('lc_demo', JSON.stringify({ token, msgs, owner, buttons, over })) } catch { /* private window */ } }
+
+  function bubble(m: Msg) {
+    const d = document.createElement('div')
+    d.className = `tm ${m.from}`
+    d.textContent = m.text
+    if (m.from === 'me') { const s = document.createElement('span'); s.className = 'meta sent'; s.textContent = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); d.append(s) }
+    log.append(d); log.scrollTop = log.scrollHeight
+    return d
+  }
+  const say = (m: Msg) => { msgs.push(m); return bubble(m) }
+  const read = () => log.querySelectorAll('.meta.sent').forEach((x) => { x.className = 'meta read' })
+  function dots(on: boolean) {
+    log.querySelector('.dots')?.remove()
+    if (on) { const d = document.createElement('div'); d.className = 'tm them dots'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Typing'); log.append(d); log.scrollTop = log.scrollHeight }
+  }
+  function offer(list: string[]) {
+    buttons = list
+    picks.replaceChildren(...list.map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; return b }))
+  }
+  function lock(on: boolean) { busy = on; form.querySelector('button')!.disabled = on; picks.querySelectorAll('button').forEach((b) => { b.disabled = on }) }
+  function close() { over = true; offer([]); box.disabled = true; form.querySelector('button')!.disabled = true; box.placeholder = 'The demo has ended' }
+
+  /** The owner's side: each new fact lights up as it arrives. */
+  function show(o: Owner) {
+    const put = (el: HTMLElement, text: string) => { if (el.textContent !== text) { el.textContent = text; const c = el.closest<HTMLElement>('[data-k]') ?? el; c.classList.remove('to-new'); void c.offsetWidth; c.classList.add('to-new') } }
+    put($('to-name'), o.card.name || 'New lead')
+    const s = $('to-score'); s.hidden = false; s.classList.toggle('hot', o.heat === 'Hot'); put(s, `Score ${o.score} · ${o.heat}`)
+    document.querySelectorAll<HTMLElement>('#to-fields [data-k]').forEach((d) => { const v = o.card[d.dataset.k!]; d.classList.toggle('known', !!v); put(d.querySelector('dd')!, v || 'Not known yet') })
+    const b = $('to-book'); b.classList.toggle('done', !!o.booked); put(b.querySelector('p')!, o.booked ? o.booked.text + (o.booked.item ? `, ${o.booked.item}` : '') : 'No visit yet')
+    put($('to-brief').querySelector('p')!, o.brief ?? 'Nothing to report yet')
+    const peek = $('try-peek'); peek.hidden = false; peek.textContent = `Owner sees: ${o.booked ? o.booked.text : `${o.card.name || 'New lead'}, score ${o.score}`} ↓`
+    owner = o
+  }
+
+  // The written conversation, for when the live one can't answer. Made up, and labelled so.
+  const base = { name: 'Asha', configuration: '3 BHK' }
+  const WRITTEN: (Msg & { owner?: Owner })[] = [
+    { from: 'me', text: 'Hi, looking for a 3 BHK in Whitefield' },
+    { from: 'them', text: 'Hi! Happy to help. What budget do you have in mind, and may I know your name?', owner: { card: { configuration: '3 BHK', location: 'Whitefield' }, score: 45, heat: 'Warm', booked: null, brief: null } },
+    { from: 'me', text: "I'm Asha, around 1.2 Cr" },
+    { from: 'them', text: 'Thanks, Asha. Lakeview Demo Residences in Whitefield fits: 2 and 3 BHK, ₹95 L – 1.6 Cr. Would you like to visit on Saturday at 11 AM or 3 PM?', owner: { card: { ...base, location: 'Whitefield', budget: '₹1.2 Cr', project: 'Lakeview Demo Residences' }, score: 70, heat: 'Hot', booked: null, brief: '1 new lead answered in seconds: Asha, 3 BHK, Whitefield, ₹1.2 Cr. No site visit yet.' } },
+    { from: 'me', text: 'Saturday 11 AM' },
+    { from: 'them', text: 'Done! Your site visit to Lakeview Demo Residences is booked for Sat 11 AM. (A demo: nothing was really booked.)', owner: { card: { ...base, location: 'Whitefield', budget: '₹1.2 Cr', project: 'Lakeview Demo Residences' }, score: 90, heat: 'Hot', booked: { text: 'Site visit booked: Sat 11 AM', item: 'Lakeview Demo Residences' }, brief: '1 new site visit booked by your AI team: Asha, 3 BHK, Whitefield, ₹1.2 Cr, Lakeview Demo Residences, Sat 11 AM.' } },
+  ]
+  const WHY: Record<string, string> = { visitor: "You've used today's live demos. Here is an example conversation instead.", messages: 'That was the last message of this demo.', ended: 'This demo chat has ended.' }
+  async function written(why: string) {
+    close()
+    $('try-tag').textContent = 'Example conversation'; $('try-status').textContent = 'AI assistant · example'
+    say({ from: 'sys', text: WHY[why] ?? 'The live demo is resting right now. Here is an example conversation instead.' })
+    track('live_demo_written')
+    for (const w of WRITTEN) {
+      if (!still) { if (w.from === 'them') dots(true); await wait(w.from === 'them' ? 1200 : 900); dots(false) }
+      say({ from: w.from, text: w.text }); read()
+      if (w.owner) show(w.owner)
+    }
+    finish(); keep()
+  }
+  function finish() { say({ from: 'sys', text: 'Want this for your own leads? See "Get this for my firm" below.' }) }
+
+  const post = async (action: string, body: object) => {
+    const r = await fetch(`${api}/${action}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(45_000) })
+    const j = await r.json().catch(() => ({}))
+    if (!r.ok) throw Object.assign(new Error(j.error || 'It did not work. Please try again.'), { status: r.status })
+    return j
+  }
+  async function send(text: string) {
+    text = text.trim()
+    if (!text || busy || over) return
+    const before = buttons
+    say({ from: 'me', text }); box.value = ''; offer([]); lock(true)
+    try {
+      if (!token) {
+        const s = await post('start', { source: source() })
+        if (!s.live) { lock(false); return await written(s.why) }
+        token = s.token; track('live_demo_start')
+      }
+      dots(true)
+      const r = await post('send', { token, text })
+      dots(false); read()
+      if (r.busy) { offer(before); return }
+      if (!r.live) {
+        if (r.why === 'messages' || r.why === 'ended') { close(); say({ from: 'sys', text: WHY[r.why] }); finish() } else { lock(false); return await written(r.why) }
+        return
+      }
+      const had = !!owner?.booked
+      say({ from: 'them', text: r.reply }); show(r.owner); offer(r.buttons ?? [])
+      if (r.owner.booked && !had) { track('live_demo_booked'); finish() }
+      if (r.ended || r.left === 0) { close(); if (!r.owner.booked) finish() }
+    } catch (e) {
+      dots(false)
+      if ((e as { status?: number }).status === 429) { say({ from: 'sys', text: (e as Error).message }); offer(before) } else { lock(false); return await written('ai') }
+    } finally { if (!over) lock(false); keep() }
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); send(box.value) })
+  picks.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) send(b.textContent!) })
+
+  // A reload carries on with the same chat (this tab only).
+  try {
+    const s = JSON.parse(sessionStorage.getItem('lc_demo') ?? 'null')
+    if (s?.msgs?.length) { token = s.token; s.msgs.forEach((m: Msg) => bubble(m)); msgs = s.msgs; read(); if (s.owner) show(s.owner); offer(s.buttons ?? []); if (s.over) close() }
+  } catch { /* start afresh */ }
+
+  const lead = $<HTMLFormElement>('lead-form'), err = $('lead-err')
+  lead.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const f = new FormData(lead), name = String(f.get('name')).trim(), phone = String(f.get('phone')).trim()
+    const wrong = !name ? 'Your name, please.' : phone.replace(/\D/g, '').length < 10 ? 'A mobile number with 10 digits or more, please.' : !f.get('consent') ? 'Tick the box so we may contact you.' : ''
+    err.textContent = wrong; err.hidden = !wrong
+    if (wrong) return
+    const btn = lead.querySelector<HTMLButtonElement>('button')!
+    btn.disabled = true
+    try {
+      await post('lead', { token, name, phone, firm: String(f.get('firm')), consent: true, source: source() })
+      lead.querySelectorAll<HTMLElement>('label, button').forEach((x) => { x.hidden = true; x.style.display = 'none' })
+      $('lead-done').hidden = false; track('live_demo_lead')
+    } catch (x) { err.textContent = (x as Error).name === 'TimeoutError' || !(x as { status?: number }).status ? 'It did not reach us. Please try again, or write to us on WhatsApp.' : (x as Error).message; err.hidden = false; btn.disabled = false }
+  })
+</script>
