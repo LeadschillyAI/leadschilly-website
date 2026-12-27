@@ -92,6 +92,30 @@ const blocks = [org, website, ...schema]
       }).catch(function () { apply('XX') })
     })()
     ;(function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i; f.parentNode.insertBefore(j, f) })(window, document, 'script', 'dataLayer', GTM_ID)
+    // Ad source: when a visitor arrives from an ad or a tagged link, pass those tags on to the sign-up and demo links,
+    // so the app can see which ad a sign-up came from. Kept in this tab only. Campaign names only: ad click IDs (gclid, fbclid)
+    // identify a visitor's click, so they are left out until ad consent covers them.
+    ;(function () {
+      var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+      var src = {}, q = new URLSearchParams(location.search)
+      KEYS.forEach(function (k) { var v = q.get(k); if (v) src[k] = v.slice(0, 300) })
+      if (Object.keys(src).length) {
+        src.landing_page = location.pathname
+        try { sessionStorage.setItem('lc_src', JSON.stringify(src)) } catch (e) {}
+      } else {
+        try { src = JSON.parse(sessionStorage.getItem('lc_src') || '{}') || {} } catch (e) { src = {} }
+      }
+      if (!Object.keys(src).length) return
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('a[href^="https://my.leadschilly.com/start"], a[href^="https://my.leadschilly.com/b/"]').forEach(function (a) {
+          var u = new URL(a.href)
+          // The link's own utm values name the button; the ad's values replace them as a set.
+          KEYS.forEach(function (k) { u.searchParams.delete(k) })
+          Object.keys(src).forEach(function (k) { u.searchParams.set(k, src[k]) })
+          a.href = u.toString()
+        })
+      })
+    })()
     // Count the buttons that matter. No personal data: only which button, on which page.
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a'); if (!a) return
