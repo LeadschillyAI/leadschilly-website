@@ -21,7 +21,7 @@ Baseline (Fact: Search Console, 16 Aug-15 Nov 2026): 122 Google clicks in 3 mont
 2. Prefer keywords that are (a) searched in India, (b) winnable: question-style and long-tail phrases, or results where forums, thin listicles or old pages rank, and (c) able to support a Leadschilly growth section honestly.
 3. Mix every 10 articles: about 4 "Traffic" topics (wider searches professionals make: getting leads, scripts, marketing ideas, becoming an agent or channel partner, RERA steps) and 6 problem topics (lead response, site visits, WhatsApp, presales, lead sources).
 4. Clusters: every article belongs to a pillar; link it to the other published articles in the same pillar.
-5. From #31, the writer adds the next calendar rows itself, using these rules and Search Console queries that already show impressions but have no article yet.
+5. When the calendar runs out, the writer adds the next calendar rows itself, using these rules and Search Console queries that already show impressions but have no article yet.
 
 ## Who reads it, and the job of every article
 Readers: sales and presales heads at builders and developers, owners of channel-partner firms, and brokers/realtors. India first.
@@ -44,7 +44,7 @@ FAQs live only in frontmatter (the site renders them and adds FAQ labels). 4-6 q
 Length 1,200-1,800 words. Indian context: rupees, lakh/crore, BHK, RERA, 99acres, MagicBricks, Housing.com, Meta lead ads.
 
 ## Keywords
-One main keyword + 3-5 related. Main keyword in title, slug, description, first 100 words, one `##` heading. Variations used naturally. No stuffing: if a sentence reads awkwardly, the keyword goes. Until Google Keyword Planner is connected, check the keyword with a web search (autocomplete / People also ask / who ranks); if nobody searches it, swap to a better one from the same pillar and note it in the calendar.
+One main keyword + 3-5 related. Main keyword in title, slug, description, first 100 words, one `##` heading. Variations used naturally. No stuffing: if a sentence reads awkwardly, the keyword goes. Check volume and difficulty in OpenSEO (project "Leadschilly", India, `get_keyword_metrics`; uses credits, so check many keywords in one call) when it is connected, and who ranks with a web search. For traffic topics aim for 100+ searches a month and difficulty under 20; if nobody searches it, swap to a better one from the same pillar and note it in the calendar.
 Internal links: 2+ to other Leadschilly pages, at least one to a published article in the same pillar where one exists (published articles, /how-it-works/, /ai-automation/, /pricing/) with descriptive words. 1-2 links to trusted outside sources.
 
 ## What Leadschilly may claim (live on leadschilly.com, 13-16 Dec 2026). Nothing else.

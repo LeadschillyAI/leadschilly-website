@@ -1,5 +1,5 @@
 ---
-title: "Real estate lead management: stop losing portal leads"
+title: "Real estate lead management for portal leads"
 description: "Real estate lead management for portal leads: where 99acres, MagicBricks and Housing.com enquiries get lost, a 20-minute weekly audit, and how to fix each leak."
 pubDate: 2026-12-18
 author: "Team Leadschilly"
