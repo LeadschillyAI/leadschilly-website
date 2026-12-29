@@ -2,6 +2,7 @@
 title: "How fast should you reply to property leads?"
 description: "Why speed matters more than lead volume for brokers and developers, and a simple 5-step playbook to reply to every property enquiry within minutes."
 pubDate: 2026-10-25
+updatedDate: 2026-12-29
 tags: ["lead response", "WhatsApp", "site visits"]
 faqs:
   - q: "How fast should a real estate team reply to a new lead?"
@@ -67,10 +68,18 @@ Track one number: how long it takes from enquiry to first reply, for every sourc
 
 ## Doing this without a night shift
 
-You can run this playbook manually with templates, a shared calendar and discipline. Many teams start that way.
+You can run this playbook by hand with [copy-ready WhatsApp templates](/blog/whatsapp-templates-for-real-estate/), a shared calendar and discipline. Many teams start that way. If most of your enquiries come from 99acres, MagicBricks or Housing.com, start with [where portal leads get lost](/blog/stop-losing-portal-leads-99acres-magicbricks/).
 
-Or you can let software do the first reply. Leadschilly answers every new property lead on WhatsApp in seconds, asks the qualifying questions, books the site visit and hands the buyer to your rep with the full chat. Your reps start their day with booked visits instead of a list of people to chase.
+Or you can let software send the first reply.
 
-Want to see it as a buyer would? Send "Hi" to 080 6217 8859 on WhatsApp.
+## How Leadschilly helps builders, channel partners and realtors grow
+
+Leadschilly is the AI sales team for real estate firms: it answers every lead on WhatsApp, qualifies the buyer and books the site visit. The 10:30 pm enquiry gets its reply in seconds, on your business number. The AI asks budget, configuration, location and timeline, offers visit slots, puts the visit on the rep's calendar and sends the reminders. Your rep takes over with the full chat, and starts the day with booked visits instead of a list of people to chase.
+
+- **Builders and developers:** see reply speed and overdue follow-ups for every rep on the Team Board. We can set it up and run it for you with [AI Sales Automation for Real Estate](/ai-automation/).
+- **Channel partners:** answer the buyer while they are still looking at their phone, even on a Sunday evening. [Start a free 14-day trial](https://my.leadschilly.com/start?utm_source=blog&utm_campaign=how-fast-to-reply-to-property-leads), no card needed.
+- **Brokers and realtors:** spend your calls on buyers who already shared their budget and timeline. See [how it works](/how-it-works/), or [play the buyer in the live demo](/try/).
+
+Want to see it on your own leads? [Book a demo](https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=blog&utm_campaign=how-fast-to-reply-to-property-leads).
 
 *Source: James Oldroyd, Kristina McElheran and David Elkington, "The Short Life of Online Sales Leads", Harvard Business Review, March 2011.*
