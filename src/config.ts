@@ -46,8 +46,6 @@ export const LINKS = {
   login: 'https://my.leadschilly.com',
   // Main button (6 Dec 2026): self-serve free 14-day trial at my.leadschilly.com/start.
   trial: 'https://my.leadschilly.com/start?utm_source=website&utm_campaign=free_trial',
-  // 30-day pilot: offered only after a sales conversation, so it opens WhatsApp, not a sign-up.
-  pilot: 'https://wa.me/918062178859?text=' + encodeURIComponent("Hi, I'd like to talk about a 30-day pilot"),
   // Leadschilly Sales → Calendar "Video call" (30 min). Each booking becomes a lead there (source: booking page).
   demo: 'https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=website&utm_campaign=book_demo',
 }

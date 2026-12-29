@@ -7,7 +7,7 @@ const faqs = [
   { q: "Will my buyers know it's a bot?", a: 'It replies like a polite sales assistant, and hands the chat to your rep the moment a human is needed.' },
   { q: 'Does it replace my sales team?', a: 'No. It does the first reply and the qualifying, so your reps spend their day on site visits and closing.' },
   { q: 'Which lead sources work?', a: '99acres, MagicBricks, Housing.com, Facebook and Instagram lead ads, website forms and chat, WhatsApp, missed calls, and any tool that can send a lead (Make.com, n8n, your own systems).' },
-  { q: 'What does it cost?', a: 'Plans start at ₹4,999 a month plus GST for the whole business, not per user. See the pricing page for all plans. India pays in ₹, everyone else in $.' },
+  { q: 'What does it cost?', a: 'From ₹4,999 a month plus GST for 5 people, AI included ($99 outside India). Start with a free 14-day trial. The pricing page works out the cost for your team.' },
 ]
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -204,7 +204,7 @@ const icon = {
             <div class="faq-item">
               <h3>{f.q}</h3>
               {f.q === 'What does it cost?'
-                ? <p class="body" style="font-size: 15px;">Plans start at ₹4,999 a month plus GST for the whole business, not per user. See the <a href="/pricing/">pricing page</a>. India pays in ₹, everyone else in $.</p>
+                ? <p class="body" style="font-size: 15px;">From ₹4,999 a month plus GST for 5 people, AI included ($99 outside India). Start with a free 14-day trial. The <a href="/pricing/">pricing page</a> works out the cost for your team.</p>
                 : <p class="body" style="font-size: 15px;">{f.a}</p>}
             </div>
           ))}

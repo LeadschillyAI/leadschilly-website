@@ -1,27 +1,14 @@
 ---
 import Base from '../layouts/Base.astro'
 import { LINKS, SITE } from '../config'
+import { PACKS, SETUP, money } from '../data/prices'
 
-// Plans and ₹ prices: the product team's pitch deck (marketing/deck/build-deck.cjs, 23 Oct 2026), approved for the site by Deepanshu.
-// USD prices are not set yet (TODO); the $ view shows "Ask us" until they are.
-const plans = [
-  {
-    name: 'Starter', bar: 'bar-magenta', inr: '₹4,999', inrNum: '4999', usd: null, users: 'Up to 3 users',
-    blurb: 'For a small broker team getting every lead answered.',
-    items: ['Lead inbox with WhatsApp on your number', 'Ready-made real estate follow-ups and message templates', 'AI reply to every new lead in seconds', "Owner's morning brief"],
-  },
-  {
-    name: 'Growth', bar: 'bar-blue', inr: '₹14,999', inrNum: '14999', usd: null, users: 'Up to 10 users', featured: true,
-    blurb: 'For teams that want every lead qualified and booked for a visit.',
-    items: ['Everything in Starter', 'All AI agents: qualify buyers and book site visits', 'Calling with recordings', 'Owner dashboard and rep reports'],
-  },
-  {
-    name: 'Pro', bar: 'bar-orange', inr: '₹39,999', inrNum: '39999', usd: null, users: 'Up to 25 users',
-    blurb: 'For larger teams, channel partner networks and developers.',
-    items: ['Everything in Growth', 'Projects and inventory matched to every lead', 'Priority support'],
-    soon: ['Channel partner portal'],
-  },
-]
+// Packs approved by Deepanshu on 27 Dec 2026; every number comes from src/data/prices.ts.
+const talk = 'https://wa.me/918062178859?text=' + encodeURIComponent("Hi, I'd like a price for a larger team")
+const founding = 'https://wa.me/918062178859?text=' + encodeURIComponent("Hi, I'd like the founding firm offer")
+const growth = PACKS.find((p) => p.key === 'growth')!
+const included = ['AI replies on WhatsApp in seconds, day or night', 'Qualifies each buyer and books the site visit', 'Hands over to your rep with the full chat',
+  'Every lead source in one inbox', 'Visit reminders and follow-ups', 'Reports for the owner every morning']
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -29,50 +16,102 @@ const schema = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, Android',
   publisher: { '@id': `${SITE.url}/#organization` },
-  offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.inrNum, priceCurrency: 'INR', url: `${SITE.url}/pricing/` })),
+  offers: PACKS.flatMap((p) => (['INR', 'USD'] as const).map((c) => ({ '@type': 'Offer', name: p.name, price: String(p.month[c]), priceCurrency: c, url: `${SITE.url}/pricing/` }))),
 }
 ---
-<Base title="Pricing: One Price for Your Whole Real Estate Team | Leadschilly" description="Leadschilly plans from ₹4,999 a month plus GST for the whole business, not per user. WhatsApp AI that answers every property lead and books site visits." schema={[schema]} current="/pricing/">
-  <section class="band">
+<Base title="Pricing: An AI Sales Team From ₹4,999 a Month | Leadschilly" description="An AI sales team that answers every lead and books site visits, from ₹4,999 a month with the AI included. Work out your team's monthly cost. Free 14-day trial." schema={[schema]} current="/pricing/">
+  <section class="band" id="pricing" data-cur="INR" data-term="month">
     <div class="band-inner bg-sky" style="padding: 72px 24px 88px;">
       <div class="inner stack gap-48">
         <div class="stack center gap-20">
-          <h1 class="h1" style="font-size: clamp(40px, 4.8vw, 60px);">One price for your whole business</h1>
-          <p class="lead" style="max-width: 640px;">Priced per business, not per user. Start with a free 14-day trial on your own leads, no card needed. Prices show in your currency: ₹ in India, $ everywhere else.</p>
-          <div class="switch" role="group" aria-label="Currency">
-            <button type="button" data-cur="INR" aria-pressed="true">India (₹)</button>
-            <button type="button" data-cur="USD" aria-pressed="false">Outside India ($)</button>
+          <h1 class="h1" style="font-size: clamp(36px, 4.6vw, 58px); max-width: 900px;">An AI sales team that answers every lead and books site visits.</h1>
+          <p class="lead" style="max-width: 640px;">From <strong id="from-price">{money(PACKS[0].month.INR, 'INR')}</strong> a month, AI included. Start with a free 14-day trial on your own leads, no card needed.</p>
+          <div class="switches">
+            <div class="switch" role="group" aria-label="Currency">
+              <button type="button" data-set="cur" data-val="INR" aria-pressed="true">₹ India</button>
+              <button type="button" data-set="cur" data-val="USD" aria-pressed="false">$ Elsewhere</button>
+            </div>
+            <div class="switch" role="group" aria-label="How you pay">
+              <button type="button" data-set="term" data-val="month" aria-pressed="true">Monthly</button>
+              <button type="button" data-set="term" data-val="year" aria-pressed="false">Annual: save 20%</button>
+            </div>
           </div>
         </div>
+
         <div class="row" style="align-items: stretch;">
-          {plans.map((p) => (
-            <div class={p.featured ? 'plan featured' : 'plan'}>
+          {PACKS.map((p) => (
+            <div class={p.featured ? 'plan featured' : 'plan'} data-pack={p.key}>
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                 <span class={`bar ${p.bar}`} aria-hidden="true"></span>
-                {p.featured && <span class="badge-rec">Recommended</span>}
+                {p.featured && <span class="badge-rec">Best for most firms</span>}
               </div>
               <h2>{p.name}</h2>
               <p class="small" style="font-size: 15px;">{p.blurb}</p>
-              <p class="price">
-                <span class="amt" data-inr={p.inr} data-usd={p.usd ?? 'Ask us'}>{p.inr}</span>
-                <span class="small per" style="font-size: 15px;">/ month</span>
-              </p>
-              <p class="small" style="font-size: 13px;"><span class="tax" >Plus GST</span> · {p.users}</p>
+              <p class="price"><span class="amt" data-f="price">{money(p.month.INR, 'INR')}</span> <span class="small" style="font-size: 15px;">/ month</span></p>
+              <p class="small" style="font-size: 14px;"><span data-f="tax">Plus 18% GST</span> · <span data-f="setup">{money(SETUP.INR, 'INR')} one-time setup</span></p>
               <ul>
-                {p.items.map((i) => <li>{i}</li>)}
-                {p.soon?.map((i) => <li>{i} <span class="tag tag-soon" style="font-size: 11px; padding: 2px 8px;">Coming soon</span></li>)}
+                <li><strong>{p.users} users</strong> included</li>
+                <li>Your AI handles <strong>{p.leads.toLocaleString('en-IN')} new leads</strong> a month</li>
+                <li>Extra user: <span data-f="user">{money(p.user.INR, 'INR')}</span> a month</li>
+                <li>Extra 100 leads: <span data-f="leads100">{money(p.leads100.INR, 'INR')}</span></li>
               </ul>
-              <a class={p.featured ? 'btn btn-primary' : 'btn btn-outline'} href={LINKS.demo} style="min-height: 52px;">Book a demo</a>
+              <a class={p.featured ? 'btn btn-primary' : 'btn btn-outline'} href={LINKS.trial} style="min-height: 52px;">Start free trial</a>
             </div>
           ))}
         </div>
-        <p class="small" style="text-align: center;">No markup on WhatsApp or calls: Meta bills WhatsApp messages at its own rates, and your calling provider bills your calls directly.</p>
+
+        <div class="plan incl">
+          <h2>Every pack includes</h2>
+          <ul>{included.map((i) => <li>{i}</li>)}</ul>
+        </div>
+
+        <div class="plan calc" id="calc">
+          <div class="stack gap-8">
+            <h2 class="h3">What will my team cost?</h2>
+            <p class="small" style="font-size: 15px;">Type your team size and the new leads you get in a month.</p>
+          </div>
+          <div class="calc-in">
+            <label for="calc-users">People in your team<input id="calc-users" type="number" inputmode="numeric" min="1" max="999" value="10" /></label>
+            <label for="calc-leads">New leads a month<input id="calc-leads" type="number" inputmode="numeric" min="0" max="99999" step="50" value="300" /></label>
+          </div>
+          <div class="calc-out" id="calc-out" aria-live="polite">
+            <p id="calc-pack" class="calc-pack"></p>
+            <p id="calc-lines" class="small" style="font-size: 15px;"></p>
+            <p id="calc-other" class="small" style="font-size: 14px;" hidden></p>
+          </div>
+          <a class="btn btn-outline" id="calc-talk" href={talk} hidden>Talk to us</a>
+        </div>
+
+        <div class="callout" id="founding">
+          <div class="stack gap-8" style="max-width: 680px;">
+            <h2 class="h3">Founding offer for 10 Bengaluru firms</h2>
+            <p class="body">Pay the annual price month by month, locked for 2 years: Growth at {money(growth.yearly.INR, 'INR')} a month instead of {money(growth.month.INR, 'INR')}. In return, we write a case study with you after 60 days.</p>
+          </div>
+          <a class="btn btn-lg btn-primary" href={founding}>Ask for a founding place</a>
+        </div>
+
+        <div class="stack gap-20 fine-print">
+          <h2 class="h3">Good to know</h2>
+          <ul>
+            <li>The free trial is 14 days on your own leads. No card and no payment.</li>
+            <li data-only="INR">Prices are before 18% GST.</li>
+            <li data-only="USD" hidden>No Indian GST is added outside India. Card payments outside India are opening soon; the trial needs no payment.</li>
+            <li>Setup is one time: <span id="setup-line">{money(SETUP.INR, 'INR')}</span> on monthly plans, free when you pay for the year.</li>
+            <li>Past your monthly leads, your AI keeps answering every lead. You are told at 80% and at 100%, and you can cap the extra.</li>
+            <li>Your price stays the same for 12 months from the day you sign. Unused leads don't carry over.</li>
+            <li>WhatsApp messages are paid to Meta directly, at Meta's rates. We add nothing on top.</li>
+          </ul>
+        </div>
+
         <div class="callout">
           <div class="stack gap-8" style="max-width: 640px;">
-            <h3 class="h3">Want us to set it up and run it for you?</h3>
-            <p class="body">For builders, developers and larger brokerages: projects loaded, lead sources connected, reps trained, tuned every month. One-time setup fee plus one of the plans above.</p>
+            <h2 class="h3">More than 40 people, or want us to run it for you?</h2>
+            <p class="body">Tell us your team size and lead sources. We'll quote for your team, and we can set it up and tune it every month.</p>
           </div>
-          <a class="btn btn-lg btn-navy" href="/ai-automation/">See the done-for-you setup</a>
+          <div class="btns">
+            <a class="btn btn-lg btn-primary" href={talk}>Talk to us</a>
+            <a class="btn btn-lg btn-ghost-light" href="/ai-automation/">See the done-for-you setup</a>
+          </div>
         </div>
       </div>
     </div>
@@ -81,7 +120,7 @@ const schema = {
   <section style="padding: 96px 16px;">
     <div class="cta-block" style="padding: 80px 24px;">
       <div class="inner" style="gap: 24px;">
-        <h2 style="font-size: clamp(30px, 3.6vw, 48px);">Not sure which plan fits?</h2>
+        <h2 style="font-size: clamp(30px, 3.6vw, 48px);">Not sure which pack fits?</h2>
         <p style="font-size: 18px;">Message us on WhatsApp or book a demo, and we'll help you pick.</p>
         <div class="btns" style="justify-content: center;">
           <a class="btn btn-lg btn-white" href={LINKS.demo}>Book a 15-minute demo</a>
@@ -92,21 +131,95 @@ const schema = {
   </section>
 </Base>
 
+<style>
+  #pricing [hidden] { display: none; }
+  .switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .incl ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px 32px; }
+  .calc { gap: 24px; }
+  .calc-in { display: flex; flex-wrap: wrap; gap: 20px; }
+  .calc-in label { flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px; }
+  .calc-in input { min-height: 52px; padding: 0 16px; border: 1px solid var(--ink-2); border-radius: 12px; font: inherit; font-size: 18px; font-weight: 600; background: #fff; color: var(--ink); width: 100%; }
+  .calc-out { display: flex; flex-direction: column; gap: 6px; }
+  .calc-pack { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+  .calc .btn { margin-top: 0; align-self: flex-start; }
+  .fine-print ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; }
+</style>
+
 <script>
-  // Currency: India time zone shows ₹, everyone else $. The switch lets anyone change it.
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.switch button')
-  function show(cur: string) {
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === cur)))
-    document.querySelectorAll<HTMLElement>('.amt').forEach((el) => {
-      const v = cur === 'INR' ? el.dataset.inr : el.dataset.usd
-      el.textContent = v ?? ''
-      const per = el.parentElement?.querySelector<HTMLElement>('.per')
-      if (per) per.style.display = v === 'Ask us' ? 'none' : ''
-    })
-    document.querySelectorAll<HTMLElement>('.tax').forEach((el) => { el.textContent = cur === 'INR' ? 'Plus GST' : 'Taxes as applicable' })
+  import { PACKS, SETUP, money, pickPack, type Currency } from '../data/prices'
+
+  const root = document.getElementById('pricing')!
+  const $ = (id: string) => document.getElementById(id)!
+  const state: { cur: Currency; term: 'month' | 'year' } = { cur: 'INR', term: 'month' }
+  const KEY = 'lc_currency'   // the visitor's own ₹ / $ choice, remembered on this browser
+
+  function render() {
+    const { cur, term } = state, year = term === 'year'
+    root.dataset.cur = cur; root.dataset.term = term
+    root.querySelectorAll<HTMLButtonElement>('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(state[b.dataset.set as 'cur' | 'term'] === b.dataset.val)))
+    for (const p of PACKS) {
+      const card = root.querySelector(`[data-pack="${p.key}"]`)!
+      const put = (f: string, t: string) => { card.querySelector(`[data-f="${f}"]`)!.textContent = t }
+      put('price', money((year ? p.yearly : p.month)[cur], cur))
+      put('tax', (cur === 'INR' ? 'Plus 18% GST' : 'No Indian GST') + (year ? ', paid yearly' : ''))
+      put('setup', year ? 'Setup free' : `${money(SETUP[cur], cur)} one-time setup`)
+      put('user', money(p.user[cur], cur)); put('leads100', money(p.leads100[cur], cur))
+    }
+    $('from-price').textContent = money((year ? PACKS[0].yearly : PACKS[0].month)[cur], cur)
+    $('setup-line').textContent = money(SETUP[cur], cur)
+    $('founding').hidden = cur !== 'INR'
+    root.querySelectorAll<HTMLElement>('[data-only]').forEach((el) => { el.hidden = el.dataset.only !== cur })
+    calc()
   }
-  let tz = ''
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone } catch {}
-  show(tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' ? 'INR' : 'USD')
-  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.cur!)))
+
+  function calc() {
+    const { cur } = state, year = state.term === 'year'
+    const users = Math.floor(Number(($('calc-users') as HTMLInputElement).value)), leads = Math.floor(Number(($('calc-leads') as HTMLInputElement).value) || 0)
+    const other = $('calc-other'), lines = $('calc-lines')
+    other.hidden = true; $('calc-talk').hidden = true
+    if (!(users >= 1)) { $('calc-pack').textContent = 'Type your team size.'; lines.textContent = ''; return }
+    const r = pickPack(users, Math.max(0, leads), cur, year)
+    if (!r) {
+      $('calc-pack').textContent = 'Talk to us for a team this size.'
+      lines.textContent = "We'll quote for your team."
+      $('calc-talk').hidden = false
+      return
+    }
+    const b = r.best, m = (n: number) => money(n, cur)
+    $('calc-pack').textContent = `${b.pack.name}: ${m(b.total)} a month`
+    lines.textContent = [`${b.pack.name} ${m(b.base)}`, b.extraUsers ? `${b.extraUsers} extra ${b.extraUsers === 1 ? 'user' : 'users'} ${m(b.usersCost)}` : '',
+      b.leadBlocks ? `${b.leadBlocks * 100} extra leads ${m(b.leadsCost)}` : ''].filter(Boolean).join(' + ')
+      + (cur === 'INR' ? ', plus 18% GST.' : '.') + (year ? ' Paid yearly, setup free.' : '')
+    if (r.cheaper) {
+      other.textContent = `${r.cheaper.pack.name} with extras comes to ${m(r.cheaper.total)}. ${b.pack.name} gives you room for ${b.pack.users} users and ${b.pack.leads.toLocaleString('en-IN')} leads.`
+      other.hidden = false
+    }
+  }
+
+  // ₹ for a visitor in India, $ elsewhere, from Cloudflare's country (the layout asks once a visit); the visitor's own choice wins.
+  let chosen: string | null = null
+  try { chosen = localStorage.getItem(KEY) } catch { /* private window */ }
+  const byCountry = (c: string) => {
+    if (chosen) return
+    let tz = ''
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone } catch { /* no clock */ }
+    state.cur = c === 'IN' || ((!c || c === 'XX') && /^Asia\/(Kolkata|Calcutta)$/.test(tz)) ? 'INR' : 'USD'
+    render()
+  }
+  if (chosen === 'INR' || chosen === 'USD') state.cur = chosen
+  else {
+    chosen = null
+    byCountry((window as unknown as { lcCountry: string | null }).lcCountry ?? '')
+    document.addEventListener('lc:country', (e) => byCountry((e as CustomEvent<string>).detail))
+  }
+  render()
+
+  root.querySelectorAll<HTMLButtonElement>('.switch button').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.set === 'cur') {
+      state.cur = chosen = b.dataset.val as Currency
+      try { localStorage.setItem(KEY, state.cur) } catch { /* private window */ }
+    } else state.term = b.dataset.val as 'month' | 'year'
+    render()
+  }))
+  for (const id of ['calc-users', 'calc-leads']) $(id).addEventListener('input', calc)
 </script>
