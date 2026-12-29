@@ -43,6 +43,8 @@ FAQs live only in frontmatter (the site renders them and adds FAQ labels). 4-6 q
 
 Length 1,200-1,800 words. Indian context: rupees, lakh/crore, BHK, RERA, 99acres, MagicBricks, Housing.com, Meta lead ads.
 
+**Main ask (Deepanshu, 29 Dec 2026):** every article sells a demo first; the free trial comes second. The site adds "Book a demo" under the title and in the closing block by itself. In the growth section, name the demo before the trial where both appear. Never state how long the demo is.
+
 ## Keywords
 One main keyword + 3-5 related. Main keyword in title, slug, description, first 100 words, one `##` heading. Variations used naturally. No stuffing: if a sentence reads awkwardly, the keyword goes. Check volume and difficulty in OpenSEO (project "Leadschilly", India, `get_keyword_metrics`; uses credits, so check many keywords in one call) when it is connected, and who ranks with a web search. For traffic topics aim for 100+ searches a month and difficulty under 20; if nobody searches it, swap to a better one from the same pillar and note it in the calendar.
 Internal links: 2+ to other Leadschilly pages, at least one to a published article in the same pillar where one exists (published articles, /how-it-works/, /ai-automation/, /pricing/) with descriptive words. 1-2 links to trusted outside sources.
@@ -67,6 +69,8 @@ Internal links: 2+ to other Leadschilly pages, at least one to a published artic
 - Include at least one comparison table or numbered steps, and one clear definition sentence ("X is ...") the AI tools can lift.
 - Name entities fully at first mention (99acres, MagicBricks, Housing.com, RERA, Meta lead ads, WhatsApp Business API).
 - The site serves /llms.txt and /blog/rss.xml automatically; nothing to do per article.
+
+- Two open questions Google shows for our searches (Research Lab, 29 Dec 2026) that need a clear 40-80 word answer in an FAQ: "Is the WhatsApp bot illegal?" (real-estate-chatbot article) and "How much do AI agents cost in India?" (next AI article or refresh). Sourced facts only; our own prices stay out.
 
 ## Review checklist (the reviewer must pass every line, or fix it, before draft becomes false)
 1. Answers the title in the first paragraph; useful to a sales head even if they never buy Leadschilly.

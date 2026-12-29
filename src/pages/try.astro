@@ -7,6 +7,7 @@ import { LINKS } from '../config'
 const api = import.meta.env.PUBLIC_DEMO_API ?? 'https://my.leadschilly.com/api/demo'
 const openers = ['3 BHK in Whitefield, around 1.2 Cr', 'Do you have villas?', 'Are you a real person?']
 const trial = LINKS.trial.replace('utm_campaign=free_trial', 'utm_campaign=live_demo')
+const demo = LINKS.demo.replace('utm_campaign=book_demo', 'utm_campaign=live_demo')
 ---
 <Base title="Talk to the AI sales team now: a live demo | Leadschilly" description="Play a home buyer and chat with the AI sales team of a made-up firm. Watch the lead card, the score and the site visit fill in on the owner's side.">
   <section class="band"><div class="band-inner bg-sky try-band"><div class="inner stack gap-24">
@@ -47,8 +48,8 @@ const trial = LINKS.trial.replace('utm_campaign=free_trial', 'utm_campaign=live_
   <section class="section" id="get" style="padding: 72px 0;"><div class="wrap try-get">
     <div class="stack gap-16">
       <h2 class="h2">Get this for my firm</h2>
-      <p class="body">Start the free 14-day trial and set it up with your own projects, or leave your number and we'll contact you.</p>
-      <div class="btns"><a class="btn btn-lg btn-primary" id="try-trial" href={trial}>Start your free 14-day trial</a></div>
+      <p class="body">Book a demo and see it on your own projects, start the free 14-day trial, or leave your number and we'll contact you.</p>
+      <div class="btns"><a class="btn btn-lg btn-primary" id="try-demo" href={demo}>Book a demo</a><a class="btn btn-lg btn-outline" id="try-trial" href={trial}>Start your free 14-day trial</a></div>
     </div>
     <form class="card card-raised" id="lead-form" novalidate>
       <h3>Or leave your details</h3>
