@@ -72,7 +72,8 @@ for (const [who, opt] of [['phone', PHONE], ['laptop', LAPTOP]]) {
   check(`${who}: what isn't live yet says so (${soon})`, ['Instagram', 'Calls', 'No-show rebooking', 'Reading your website', '15-minute guided setup'].every((x) => soon.includes(x)))
   check(`${who}: every word is readable (${JSON.stringify((await faint(p)).slice(0, 4))})`, !(await faint(p)).length)
   check(`${who}: Growth ₹9,999 a month plus GST in India`, /₹9,999 a month plus GST, AI included/.test(await p.locator('.ait-table').innerText()))
-  const words = await p.locator('main').innerText()
+  // BLR Realty is allowed only as a name in the past firms slider (Deepanshu, 29 Dec 2026).
+  const words = (await p.locator('main').innerText()).replaceAll(await p.locator('.ait-past').innerText(), '')
   check(`${who}: never "CRM", a rival's name or a per-visit price`, !/\bCRM\b|GoHighLevel|BLR Realty|working CP firm|Cratio|Dreamteam|per booked visit/i.test(words))
   check(`${who}: no page errors ${p.errors.join(' ')}`, !p.errors.length)
   if (SHOTS) { await p.locator('#ai-team').screenshot({ path: join(SHOTS, `team-${who}.png`) }); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(3000); await p.screenshot({ path: join(SHOTS, `hero-${who}.png`) }) }
