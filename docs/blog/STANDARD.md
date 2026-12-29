@@ -61,7 +61,7 @@ Internal links: 2+ to other Leadschilly pages, at least one to a published artic
 - AI replies in English, Hindi, Hinglish and Kannada only.
 
 ## Never
-"CRM" for Leadschilly; GoHighLevel; BLR Realty; customer names, results, testimonials or numbers about Leadschilly; prices or plan names; the 30-day pilot; AI voice calls (coming soon); languages other than the four above; comparisons naming competitors; invented statistics, quotes or stories presented as real; copying any competitor's article structure or wording; WhatsApp to people who have not opted in (articles must advise consent).
+"CRM" for Leadschilly; GoHighLevel; BLR Realty in any form (its name, its figures, or hints such as "built inside a working CP firm"; Deepanshu, 29 Dec 2026); invented clients or logos; customer names, results, testimonials or numbers about Leadschilly; prices or plan names; the 30-day pilot; AI voice calls (coming soon); languages other than the four above; comparisons naming competitors; invented statistics, quotes or stories presented as real; copying any competitor's article structure or wording; WhatsApp to people who have not opted in (articles must advise consent).
 
 ## AI search extras
 - Include at least one comparison table or numbered steps, and one clear definition sentence ("X is ...") the AI tools can lift.

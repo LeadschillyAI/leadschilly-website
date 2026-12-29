@@ -24,8 +24,8 @@ const cards: Card[] = [
     copy: 'Turns every recorded call into notes, filled details and the next step, in Hindi, English or Kannada.', impact: 'Reps stop typing; managers hear every conversation in one line.' },
 ]
 const rows: [string, string, string][] = [
-  ['Leads answered within 5 minutes', 'About 1 in 10 (BLR Realty: 3 of 28)', '9 in 10 (our quality bar)'],
-  ['Leads never contacted', 'About 1 in 5 (BLR Realty: 6 of 28)', 'Almost none: every lead gets a WhatsApp reply'],
+  ['Fast replies to new leads', '37% of firms reply within an hour (US study)¹', '9 in 10 leads within 5 minutes (our quality bar)'],
+  ['Leads that never get a reply', '23% of firms never reply (US study)¹', 'Almost none: every lead gets a WhatsApp reply'],
   ['Site visits per 100 leads', '2 to 6² (4 used here)', 'About 6 (estimate)'],
   ['Site visits a month', 'About 8', 'About 12 (estimate)'],
   ['Ad cost per site visit', 'About ₹20,000', 'About ₹13,300 (estimate)'],
@@ -84,19 +84,6 @@ const rows: [string, string, string][] = [
     </ul>
     <p class="tiny ait-mid">The moving pictures are examples with made-up buyers.</p>
 
-    <div class="ait-inside">
-      <div class="stack gap-12">
-        <h3 class="h3">Built inside a working CP firm</h3>
-        <p class="body">Leadschilly was built inside BLR Realty, a Bengaluru channel-partner firm. This is what its old system showed over 30 days, up to 24 Nov 2026.</p>
-        <p class="small">The numbers after 30 days with the AI answering every lead will go here once they are measured.</p>
-      </div>
-      <ul class="ait-facts">
-        <li><b>46%</b> of leads were called within 24 hours. 3 of 28 were called within 5 minutes, and 6 were never called.</li>
-        <li><b>159 of 227</b> follow-ups were overdue.</li>
-        <li><b>0 of 353</b> connected calls were recorded.</li>
-      </ul>
-    </div>
-
     <div class="stack gap-16">
       <h3 class="h3">What changes for a CP firm</h3>
       <table class="ait-table">
@@ -110,7 +97,7 @@ const rows: [string, string, string][] = [
       <details class="ait-src" id="ait-sources">
         <summary>Sources</summary>
         <ol>
-          <li>Lead Response Management study (Oldroyd, MIT, with InsideSales.com, 2007): 15,000+ leads; the odds of contact are 100× and of qualifying 21× at 5 minutes compared with 30. Related: Harvard Business Review, "The Short Life of Online Sales Leads" (2011), 1.25 million leads.</li>
+          <li>Lead Response Management study (Oldroyd, MIT, with InsideSales.com, 2007): 15,000+ leads; the odds of contact are 100× and of qualifying 21× at 5 minutes compared with 30. Related: Harvard Business Review, <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" rel="noopener">"The Short Life of Online Sales Leads"</a> (2011), 1.25 million leads. The same article tested 2,241 US companies with a web lead: 37% replied within an hour and 23% never replied. We found no comparable study of Indian firms.</li>
           <li>Raw lead to booked site visit: roughly 2 to 6% for most Indian projects (Sell.Do, 2026; a vendor source). Other vendor benchmarks say 8 to 15% (OwlClaw). We use the low end.</li>
           <li>Site visit to booking: 5 to 12% (upGrowth) up to 20 to 35% (OwlClaw). We use 10 to 20%.</li>
           <li>Developers commonly pay channel partners 1 to 3% of the sale value (Aurum PropTech).</li>
@@ -175,8 +162,6 @@ const rows: [string, string, string][] = [
   @keyframes ait-day { 0%, 8% { background: #bcd9ee; } 16%, 72% { background: var(--ai); } 84%, 100% { background: #bcd9ee; } }
   @keyframes ait-type { 0% { width: 0; } 24%, 94% { width: 100%; } 100% { width: 0; } }
 
-  .ait-inside { display: grid; gap: 24px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); background: var(--panel); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px); }
-  .ait-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; } .ait-facts b { font-size: 24px; color: var(--navy); }
   .ait-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
   .ait-table th, .ait-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
   .ait-table tbody th { font-weight: 600; } .ait-table td + td { color: var(--navy); font-weight: 600; }
