@@ -24,7 +24,8 @@ const cards: Card[] = [
     copy: 'Turns every recorded call into notes, filled details and the next step, in Hindi, English or Kannada.', impact: 'Reps stop typing; managers hear every conversation in one line.' },
 ]
 // Past users of the earlier platform. Only names Deepanshu has approved; never as current clients or users of the AI.
-const worked = ['Sri Vedhaa Creations', 'Ganesh Builders', 'Colorhomes', 'Shri Janani Homes', 'Khushi Realcon', 'Marutham Group', 'PIK2 (Pantai Indah Kapuk Dua)', 'Trident Properties & Lifestyle Properties', 'Cambodia Properties Limited (CPL)', 'Borey Peng Huoth']
+const worked = ['Ganesh Builders', 'Colorhomes', 'Shri Janani Homes', 'Khushi Realcon', 'Marutham Group', 'PIK2 (Pantai Indah Kapuk Dua)', 'Trident Properties & Lifestyle Properties', 'Cambodia Properties Limited (CPL)', 'Borey Peng Huoth']
+const workedOther = ['GSB Legal Services Pvt. Ltd.'] // not real estate: keep them off the list above
 const rows: [string, string, string][] = [
   ['Fast replies to new leads', '37% of firms reply within an hour (US study)¹', '9 in 10 leads within 5 minutes (our quality bar)'],
   ['Leads that never get a reply', '23% of firms never reply (US study)¹', 'Almost none: every lead gets a WhatsApp reply'],
@@ -90,6 +91,7 @@ const rows: [string, string, string][] = [
       <h3 class="h3">Firms we've worked with</h3>
       <p class="body">These real estate firms used our earlier platform.</p>
       <ul>{worked.map((n) => <li>{n}</li>)}</ul>
+      <p class="small">Outside real estate, it was also used by {new Intl.ListFormat('en-IN').format(workedOther)}</p>
     </div>
 
     <div class="stack gap-16">
