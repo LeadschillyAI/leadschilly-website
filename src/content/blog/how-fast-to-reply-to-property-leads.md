@@ -1,5 +1,5 @@
 ---
-title: "The first hour decides the site visit: how fast to reply to property leads"
+title: "How fast should you reply to property leads?"
 description: "Why speed matters more than lead volume for brokers and developers, and a simple 5-step playbook to reply to every property enquiry within minutes."
 pubDate: 2026-10-25
 tags: ["lead response", "WhatsApp", "site visits"]
