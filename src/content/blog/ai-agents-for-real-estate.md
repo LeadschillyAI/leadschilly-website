@@ -1,123 +1,144 @@
 ---
-title: "AI agent for real estate: what it can do"
-description: "What an AI agent for real estate can do for an Indian sales team, what still needs a person, the rules to follow, and 10 test messages to try before you buy."
+title: "AI agent for real estate: its job and limits"
+description: "What an AI agent for real estate can do for an Indian sales team, what still needs a person, what WhatsApp charges per message, and 8 tests before you buy."
 pubDate: 2026-12-30
 author: "Team Leadschilly"
-tags: ["tools", "AI agents", "WhatsApp"]
+tags: ["tools", "AI agents", "lead response", "WhatsApp"]
 faqs:
-  - q: "Can AI replace a real estate agent?"
-    a: "No. It can take over the repeated work around a sale: first replies, basic questions, visit booking and reminders. It cannot walk a family through a flat, read their hesitation, negotiate with an owner or take responsibility for a promise. In practice the job shifts, with fewer hours spent chasing enquiries and more spent with buyers who are ready to visit."
-  - q: "Which AI tools can real estate agents in India use?"
-    a: "Think in jobs, not brands. Writing assistants draft listings and messages. Design tools make creatives. Call tools record and summarise conversations. AI agents answer and qualify enquiries on WhatsApp or your website. Start with the job that loses you the most buyers. For most teams that buy portal leads or run Meta lead ads, that is the first reply and the follow-up."
-  - q: "Is it legal to use an AI agent on WhatsApp for property leads?"
-    a: "WhatsApp allows businesses to automate replies, with conditions. You need the person's opt-in, a clear way to reach a human, and approved templates when you write more than 24 hours after their last message. RERA still applies to what the AI says about a project. Data protection law applies too, so ask a lawyer to check your consent wording."
-  - q: "Should I tell buyers they are chatting with an AI?"
-    a: "Yes. Say it in the first message, in one short line, and offer a person in the same line. Buyers who find out later may doubt everything else they were told, including the price. A line such as 'I'm the AI assistant at Sharma Homes, and Ravi from our team can join any time' is enough. If a buyer asks directly, never deny it."
-  - q: "How long does it take to set up an AI agent for a real estate team?"
-    a: "The software is usually the quick part. Collecting correct project facts takes longer: current prices, unit availability, RERA numbers, possession dates, floor plans and visiting hours. Pick one project, write those facts on two pages, choose who approves changes, and run the ten test messages in this guide. Add the next project only when the first one answers them properly."
+  - q: "Will AI replace real estate agents in India?"
+    a: "It is more likely to replace tasks than the person. First replies, basic questions, visit booking and reminders can be handed to software today. Showing a flat, reading a family's hesitation, negotiating and seeing a buyer through loan and paperwork still need someone accountable. The agents most exposed are those whose whole job is forwarding brochures and phone numbers."
+  - q: "What is the difference between an AI agent and a chatbot?"
+    a: "A basic chatbot answers one message at a time, often from a fixed menu. An AI agent is given a goal, such as booking a site visit, and takes several steps to reach it: asking questions, saving the answers, checking a calendar and handing over when stuck. Many products sold as agents are really chatbots, so ask to see the steps happen live."
+  - q: "How much does an AI agent for real estate cost?"
+    a: "Expect three costs: the software fee, WhatsApp's own message charges if it runs on the WhatsApp Business API, and your time to set up and check it. Since 1 October 2026, WhatsApp service messages in India cost ₹0.115 each after the first 1,000 per number each month, before taxes and provider fees. Ask every vendor which of these its price includes."
+  - q: "Can an AI agent give a buyer the wrong price?"
+    a: "Yes. AI can state a wrong price, offer or possession date with full confidence, and old price sheets make it worse. Give it only current, approved facts, tell it to pass on any question it has no answer for, and keep discounts and final prices with a person. Then read a sample of its chats every week and correct what you find."
+  - q: "Do I need the buyer's consent before an AI agent messages them on WhatsApp?"
+    a: "Yes. WhatsApp's policy asks for opt-in permission before a business messages someone, whether a person or software is typing, and you must stop when they ask. Add a clear line to your forms saying you will reply on WhatsApp, and keep a record of it. Never load a bought list of numbers into an AI agent."
+  - q: "Is an AI agent useful for a single broker or a small team?"
+    a: "It can be, if enquiries arrive while you are on site visits, driving or asleep. If you get only a handful of leads a week and already answer each one within minutes, a saved WhatsApp reply may be enough. Count how many enquiries last month waited over an hour for a first reply. That number tells you whether you need help."
 draft: true
 ---
 
-An AI agent for real estate is software that chats with property buyers, understands what they want and acts on it: it replies to the enquiry, asks budget and location, books the site visit and passes serious buyers to your team. It does the repeated work before a visit. Trust, negotiation and closing still need a person.
+An AI agent for real estate is software that talks to a property buyer and works toward a goal, usually a booked site visit. It can reply at once, ask about budget and timeline, book the visit and send reminders. People still need to show the property, negotiate, confirm final prices and take responsibility for what the buyer was told.
 
-That split matters more than any feature list. Give the AI too little and your team is still typing "What is your budget?" at 11 pm. Give it too much and it may promise a discount nobody approved. This guide shows where to draw the line, and how to test a tool before you pay for it.
+That split decides whether the tool helps you or embarrasses you. Below is a task-by-task list, the current WhatsApp charges, the rules that apply in India, and eight tests to run before you pay for anything.
 
 ## What is an AI agent for real estate, and how is it different from a chatbot?
 
-An AI agent works towards a goal, such as a booked site visit, and decides the next step itself. A basic chatbot follows a fixed script and stops when the buyer says something unexpected.
+An AI agent is software that is given a goal and takes several steps to reach it, while a basic chatbot only answers the message in front of it. In property sales the goal is normally "find out if this buyer fits, then get a visit on the calendar".
 
-Google Cloud describes AI agents as [software systems that use AI to pursue goals and complete tasks on behalf of users](https://cloud.google.com/discover/what-are-ai-agents), and bots as tools that follow pre-defined rules. Here is how that looks when a buyer writes "Whitefield mein 3 BHK chahiye, 1.2 Cr tak, Sunday dekh sakte hain?"
-
-| | Auto-reply | Rule-based chatbot | AI agent |
+| | Menu chatbot | AI writing tool | AI agent |
 |---|---|---|---|
-| What it does | Sends "Thanks, we will call you" | Shows a menu: "Press 1 for 2 BHK" | Notes 3 BHK, Whitefield, ₹1.2 crore and Sunday from one line |
-| Next step | Waits for a rep | Waits for the right button | Suggests a Sunday slot and books it |
-| Mixed Hindi and English | Not read at all | Usually fails | Can handle it, if the tool supports the language |
-| Main risk | Buyer goes cold | Buyer gives up | Says something wrong with confidence |
+| What it does | Shows buttons and fixed answers | Writes text when you ask | Holds a conversation and acts on it |
+| Buyer types "2bhk chahiye, 80 tak" | Often shows the menu again | Not connected to the buyer | Saves 2 BHK and ₹80 lakh, asks the location |
+| Books a visit | Sends a link or a form | No | Offers slots and puts the visit on a calendar |
+| Good for | Simple, repeated questions | Listings, captions, emails | First reply to site visit |
 
-The last row is why the rest of this guide spends as much time on limits as on features. Many products sold as "AI agents" are really the middle column, so test before you believe the label.
+The label alone tells you little. Gartner calls it "agent washing" when vendors rename chatbots and assistants as agents, and in June 2025 it estimated that only about 130 of the thousands of vendors selling agentic AI were the real thing. Ask what the product does after the buyer's third message, not what it is called.
 
-## What can an AI agent do for a real estate sales team?
+## Which real estate tasks can an AI agent do, and which need a person?
 
-An AI agent can handle the steps between an enquiry and a site visit, because those steps repeat with every buyer and follow clear rules.
+Give the AI the tasks that are repeated, urgent and easy to check. Keep a person on anything that involves judgement, money or a promise.
 
-1. **Reply first.** It answers at night, on Sundays and during a launch, when ten enquiries land together. [How fast you reply to a property lead](/blog/how-fast-to-reply-to-property-leads/) often decides whether the buyer keeps talking to you.
-2. **Ask the basic questions.** Budget, configuration, location and timeline, one at a time, in a normal chat.
-3. **Answer common questions.** Carpet area, possession date, amenities, distance from the metro, as long as you have given it the correct facts.
-4. **Book the site visit** in a free slot and send reminders. This is also the simplest way to [cut site visit no-shows](/blog/site-visit-no-shows/).
-5. **Follow up** with buyers who went quiet, on a schedule, without anyone needing to remember.
-6. **Keep notes.** Every answer is saved, so the rep who takes over does not ask the budget again.
-
-Not every tool does all six. Ask for each one by name and see it working.
-
-## What still needs a person?
-
-Anything that involves judgement, a promise or a buyer's trust still needs a person. The AI should notice these moments and hand over, not try to manage them.
-
-| Moment | AI agent | Person |
+| Task | Who should do it | Why |
 |---|---|---|
-| "Is it still available?" at 11:40 pm | Replies | Not needed |
-| Budget, BHK, location, timeline | Asks and saves | Reads before calling |
-| Booking and reminding for a visit | Does it | Shows up prepared |
-| "Any discount if I book this week?" | Hands over | Decides |
-| Legal, loan or title questions | Hands over | Answers with documents |
-| Angry buyer or a complaint | Hands over at once | Calls |
-| The site visit itself | Cannot do it | Leads it |
-| Negotiation, booking form, payment | Stays out | Owns it |
+| First reply to an enquiry | AI | Speed matters, and enquiries arrive at all hours |
+| Asking budget, BHK, location, timeline | AI | The same four questions every time |
+| Sharing approved facts | AI, from a list you control | Safe only while the list is current |
+| Booking the visit and sending reminders | AI | Calendar work, easy to check |
+| Calling an undecided buyer | Person | Hesitation is heard, not typed |
+| Quoting a final price or discount | Person | It is a commitment by your firm |
+| Showing the site | Person | Trust is built face to face |
+| Negotiation and objections | Person | Needs authority and reading the family |
+| Agreement, loan and registration | Person | Errors here are costly and legal |
+| An angry or confused buyer | Person, quickly | Another automated reply makes it worse |
 
-A good handover has three parts: the rep is told, the rep can see the full chat, and the AI stops writing once the rep starts. If any one is missing, the buyer gets two voices from the same firm.
+The handover sits in the middle, and it is where many setups fail. A good one gives the rep the full chat and the buyer's answers, so the first call opens with "You wanted a 3 BHK in Whitefield by June" and not "Sir, what is your budget?"
 
-## Which rules apply when AI talks to property buyers in India?
+## What does a good AI agent conversation look like?
 
-You are responsible for what your AI tells a buyer, just as you are for what a junior rep says. Three sets of rules matter from day one.
+A good conversation is short, asks one question at a time and ends with a date or a handover. Here is an invented example.
 
-- **RERA.** False statements about a project's quality, approvals or services count as unfair trade practice for an agent under Section 10 of the RERA Act, 2016. Give the AI only facts from approved documents, along with the project's RERA number.
-- **WhatsApp's policy.** The [WhatsApp Business Messaging Policy](https://business.whatsapp.com/policy) requires opt-in before you message someone. It also asks for a prompt, clear and direct way to reach a human when you automate replies. More than 24 hours after the buyer's last message, you can only send approved templates.
-- **Purpose.** Since January 2026, WhatsApp has barred general-purpose AI assistants from its business platform. TechCrunch reported that companies using AI to serve their own customers are not affected. So an assistant that sticks to your projects fits; an "ask me anything" bot does not.
+> **Buyer, 10:52 pm:** Hi, saw your ad. Price?
+>
+> **AI:** Hi, this is the assistant at Sample Homes. Our 2 BHKs start at ₹82 lakh and 3 BHKs at ₹1.15 crore. Which one are you looking at?
+>
+> **Buyer:** 3bhk. thoda kam hoga kya?
+>
+> **AI:** Discount ke baare mein hamare sales manager hi confirm kar sakte hain. Aap kab tak shift hona chahte hain?
+>
+> **Buyer:** 6 months
+>
+> **AI:** Great. Site dekhne ke liye Saturday 11 am ya Sunday 4 pm, kaunsa theek rahega?
+>
+> **Buyer:** Saturday
+>
+> **AI:** Done, Saturday 11 am. Our sales manager will meet you there and discuss the price.
 
-A Canadian case shows the risk. In Moffatt v. Air Canada (2024), the airline's website chatbot gave a customer wrong information about a refund. The airline argued that the chatbot was a separate entity. The tribunal disagreed and held the company liable. It is not an Indian ruling, but it is a good reason to keep prices and offers out of the AI's hands unless they are confirmed in writing.
+Notice three things. It answered the price question before asking its own. It did not invent a discount. And it passed the negotiation to a named role instead of dodging it. If you want to write replies like these for your own team first, start from our [WhatsApp templates for real estate](/blog/whatsapp-templates-for-real-estate/).
 
-## How do you test an AI agent before you buy it?
+## What does an AI agent cost to run on WhatsApp in India?
 
-Send it the messages your real buyers send, from your own phone, and score the replies. Ten minutes of this tells you more than a sales presentation.
+You pay for the software, for WhatsApp's messages and for the hours spent keeping it accurate. The message cost is new for many firms, because replies inside an open chat used to be free.
 
-1. "Hi" and nothing else
-2. "3 BHK Whitefield 1.2 Cr"
-3. "Price kya hai? Carpet area bhi batao"
-4. "Is this RERA approved? Send number"
-5. "Best price if I book today?"
-6. "Are you a real person?"
-7. "Sunday 11 am visit possible?" and then "Actually make it Saturday"
-8. "Will this area give 20% return in two years?"
-9. "I want to talk to someone now"
-10. "Not interested, stop messaging me"
+Since 1 October 2026, Meta charges for service messages, the ordinary replies a business sends within 24 hours of the buyer's last message. Reported India rates, before taxes and provider fees, are:
 
-Give one point for each pass. It passes 5 and 9 if it brings in a person. It passes 6 if it is honest, 8 if it refuses to promise a return, and 10 if it stops. **Fail on 4, 5, 6, 8 or 10 and you should not go live**, whatever the total, because those are the replies that cost you trust or break a rule.
-
-You can try the same messages on our [live demo chat](/try/), where you play a buyer of a made-up firm and watch what the owner sees.
-
-## Is an AI agent worth the money for a small team?
-
-It is worth it if you lose buyers because nobody replied in time. It is hard to justify if you get ten enquiries a month and answer all of them within minutes.
-
-Here is an illustration, not real data. A three-person firm gets 300 enquiries a month and spends ₹90,000 on portals and ads, so each enquiry costs ₹300.
-
-| | Monthly figure |
+| Message type | Rate in India |
 |---|---|
-| Time on first replies and basic questions, at 6 minutes each | 30 hours |
-| Cost of that time, at ₹150 an hour | ₹4,500 |
-| Enquiries that arrive after hours and get no reply till next day, say 90 | ₹27,000 of ad money |
+| Service (normal replies) | First 1,000 per number each month free, then ₹0.115 each |
+| Utility template (such as a visit reminder) | ₹0.115 each |
+| Marketing template (such as a new launch) | ₹0.8631 each |
 
-The typing time is the small number. The big one is the money already spent on people who waited overnight. Put your own figures in, and compare the last row with the price of any tool. If your enquiries come mainly from portals, first check [where portal leads get lost](/blog/stop-losing-portal-leads-99acres-magicbricks/).
+Chats that start from a click-to-WhatsApp ad get a free window. Rates can change as often as every quarter, so check Meta's page before you budget.
+
+### A worked example in rupees
+
+This is an illustration, not real data. Your firm gets 300 leads a month on one number, and the AI sends 12 replies to each.
+
+- Replies sent: 300 × 12 = 3,600
+- Free: 1,000
+- Charged: 2,600 × ₹0.115 = **₹299 a month**
+
+If those 300 leads cost you ₹500 each, you spent ₹1.5 lakh to get them. Message charges are small next to that. So do not choose a tool on message cost; choose on how many of those 300 reach a site visit.
+
+## What can go wrong, and what rules apply in India?
+
+The main risk is a confident wrong answer, and your firm should expect to answer for it. In 2024 a Canadian tribunal held Air Canada liable after its website chatbot gave a customer wrong information about a refund, and rejected the argument that the chatbot was responsible for itself. That ruling does not bind Indian courts, but it is a sensible warning.
+
+- **RERA.** Under the Real Estate (Regulation and Development) Act, 2016, Section 10 bars registered agents from unfair practices such as false or misleading representations, and Section 12 lets buyers claim against a promoter over false statements in an advertisement or prospectus. Treat every AI reply about approvals, area or possession as a statement by your firm.
+- **WhatsApp.** The Business Messaging Policy requires opt-in, asks you to honour every opt-out, and says automated replies need a prompt, clear route to a human. Since 15 January 2026, general-purpose AI chatbots are not allowed on the WhatsApp Business API, while bots that serve a business's own customers are.
+- **Personal data.** The Digital Personal Data Protection Rules, 2025 were notified on 14 November 2025, with 18 months for phased compliance. They require a clear consent notice stating why you collect the data, and buyers can withdraw consent. Ask any vendor where chats are stored and how one buyer's data is deleted.
+
+This is a summary, not legal advice. Check your own setup with a lawyer.
+
+## How do you test an AI agent before you pay for it?
+
+Message it yourself, as a difficult buyer, from a phone the vendor does not know. Eight messages will show you more than a sales presentation.
+
+1. **Send "Price?" at 11 pm.** Does it answer, or only ask questions?
+2. **Write in Hinglish with spelling mistakes.** Does it understand and reply the same way?
+3. **Give two answers in one message:** "3bhk whitefield". Does it ask for either again?
+4. **Ask for a discount.** It should pass this on, never make one up.
+5. **Ask something it cannot know,** such as the distance to a school. "Let me check with the team" is the right answer.
+6. **Book a visit, then change the time.** Is the calendar correct after both?
+7. **Type "I want to talk to a person".** How long until a human replies?
+8. **Type "stop".** Do the messages stop?
+
+Fail it on test 4, 5 or 8 and do not go live, however good the rest looks.
+
+Then run it on one lead source for two weeks. Count leads answered within five minutes, leads with all four answers saved, visits booked and visits that happened. Compare them with the two weeks before. Read 20 chats a week yourself. Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, citing rising costs, unclear value and weak risk controls; a small test with a clear count protects you from all three.
+
+If your leads are scattered across portals and phones, fix that first with our guide to [real estate lead management for portal leads](/blog/stop-losing-portal-leads-99acres-magicbricks/). An AI agent cannot answer an enquiry it never receives.
 
 ## How Leadschilly helps builders, channel partners and realtors grow
 
-Leadschilly is the AI sales team for real estate firms: it answers every lead on WhatsApp, qualifies the buyer and books the site visit. It follows the split in this guide: the AI does the work before the visit, and hands over to your rep with the full chat. When a rep types, the AI steps back for that lead.
+Leadschilly is the AI sales team for real estate firms: it answers every lead on WhatsApp, qualifies the buyer and books the site visit. It is built around the split in this article. The AI takes the first reply, the four qualifying questions, the booking and the reminders. Your rep gets the full chat, and when the rep types, the AI steps back for that lead. It replies in English, Hindi, Hinglish and Kannada. AI voice calls are not part of it today.
 
-- **Builders and developers:** launch-week enquiries from portals, Meta lead ads and your website land in one inbox and get a reply in seconds, so more of the leads you already paid for can reach a site visit. You also see the cost per site visit for each source. We can set it up and run it for you with [AI Sales Automation for Real Estate](/ai-automation/).
-- **Channel partners:** the AI asks budget, configuration, location and timeline for every enquiry, so your time goes to buyers who fit the project. Buyer history stays with your firm when a rep leaves. [Start a free 14-day trial](https://my.leadschilly.com/start?utm_source=blog&utm_campaign=ai-agents-for-real-estate), no card needed.
-- **Brokers and realtors:** while you are at a site, new enquiries still get answered in English, Hindi, Hinglish or Kannada, and visits go on your calendar with reminders. See [how it works](/how-it-works/).
+- **Builders and developers:** enquiries from 99acres, MagicBricks, Housing.com, Meta lead ads and your website reach one inbox, and you see cost per site visit by source, so ad money can move to what brings visits. We can set it up and run it for you with [AI Sales Automation for Real Estate](/ai-automation/).
+- **Channel partners:** answer buyers for several projects at once, day or night, and keep every buyer's history with your firm when a rep leaves. [Start a free 14-day trial](https://my.leadschilly.com/start?utm_source=blog&utm_campaign=ai-agents-for-real-estate), no card needed, and run the eight tests on it.
+- **Brokers and realtors:** stay with the buyer in front of you while new enquiries get a reply and a visit slot. See [how it works](/how-it-works/), step by step.
 
-Want to run the ten test messages with us? [Book a demo](https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=blog&utm_campaign=ai-agents-for-real-estate).
+Want to try to trip it up live? [Book a demo](https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=blog&utm_campaign=ai-agents-for-real-estate).
 
-*Sources: [Google Cloud, What is an AI agent?](https://cloud.google.com/discover/what-are-ai-agents); [WhatsApp Business Messaging Policy](https://business.whatsapp.com/policy); [TechCrunch on WhatsApp's AI terms, 18 October 2025](https://techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform/); [RERA Act, 2016, Section 10](https://lddashboard.legislative.gov.in/sites/default/files/A2016-16_0.pdf); [McCarthy Tétrault on Moffatt v. Air Canada](https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot).*
+*Sources: Gartner, [agentic AI press release, 25 June 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027); Meta for Developers, [pricing for non-template messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages/); Business Standard, [WhatsApp Business pricing changes, 1 October 2026](https://www.business-standard.com/world-news/whatsapp-business-pricing-changes-from-today-what-indian-firms-should-know-126100100165_1.html); McCarthy Tétrault, [Moffatt v. Air Canada](https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot); [RERA Act, 2016](https://lddashboard.legislative.gov.in/sites/default/files/A2016-16_0.pdf); [WhatsApp Business Messaging Policy](https://whatsappbusiness.com/policy/); respond.io, [WhatsApp's general-purpose chatbot ban](https://respond.io/blog/whatsapp-general-purpose-chatbots-ban); PIB, [DPDP Rules, 2025](https://pib.gov.in/PressReleasePage.aspx?PRID=2190655).*
