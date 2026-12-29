@@ -1,9 +1,11 @@
 ---
-// Drawn example of a buyer chat on WhatsApp (not a screenshot). Labelled "Example conversation" under it.
+import { LINKS } from '../config'
+// Drawn example of a buyer chat on WhatsApp (not a screenshot), playing by itself (#225): it stops off screen, and for visitors
+// who turn motion off it is the finished chat. Labelled "Example conversation" under it.
 const tick = '<svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#0a6fb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3 3 6-7"></path><path d="M6 8l1 1 6-7"></path></svg>'
 ---
 <figure class="hero-art" style="margin: 0;">
-  <div class="phone" role="img" aria-label="Example WhatsApp chat: a buyer enquires at 11:42 pm, the AI assistant asks their budget and timeline, and books a site visit for Saturday 11 am.">
+  <div class="phone" role="img" aria-label="Example WhatsApp chat: an enquiry arrives from a property portal at 11:42 pm. The AI assistant replies in seconds, asks the budget and the area, offers Saturday at 11 am, and the buyer confirms the site visit.">
     <span class="btn-side" style="left: -4px; top: 128px; height: 34px; border-radius: 2px 0 0 2px;" aria-hidden="true"></span>
     <span class="btn-side" style="left: -4px; top: 176px; height: 58px; border-radius: 2px 0 0 2px;" aria-hidden="true"></span>
     <span class="btn-side" style="left: -4px; top: 246px; height: 58px; border-radius: 2px 0 0 2px;" aria-hidden="true"></span>
@@ -19,12 +21,13 @@ const tick = '<svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke
         </div>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#29235c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="M16 10l6-3v10l-6-3"></path></svg>
       </div>
-      <div class="chat">
-        <span class="chip-day">Today</span>
-        <div class="msg msg-in">Hi, saw your ad. Is the 3BHK still available?<span class="time">11:42 pm</span></div>
-        <div class="msg msg-out"><span class="who">AI assistant</span>Yes, it is. To share the right options, what budget are you looking at?<span class="time">11:42 pm <Fragment set:html={tick} /></span></div>
-        <div class="msg msg-in">Around 1.2 Cr. Planning to move in 6 months.<span class="time">11:44 pm</span></div>
-        <div class="msg msg-out"><span class="who">AI assistant</span>Perfect. Shall I book a site visit for you this Saturday at 11 am?<span class="time">11:44 pm <Fragment set:html={tick} /></span></div>
+      <div class="chat" id="hero-chat">
+        <span class="chip-day">New enquiry from a property portal</span>
+        <div class="msg msg-out"><span class="who">AI assistant</span>Hi Priya, thanks for asking about the 3BHK. What budget do you have in mind?<span class="time">11:42 pm <Fragment set:html={tick} /></span></div>
+        <div class="msg msg-in">Around 1.2 Cr<span class="time">11:43 pm</span></div>
+        <div class="msg msg-out"><span class="who">AI assistant</span>Got it. Which area suits you best?<span class="time">11:43 pm <Fragment set:html={tick} /></span></div>
+        <div class="msg msg-in">Whitefield<span class="time">11:44 pm</span></div>
+        <div class="msg msg-out"><span class="who">AI assistant</span>We have a match there. Would you like to visit on Saturday at 11 am?<span class="time">11:44 pm <Fragment set:html={tick} /></span></div>
         <div class="msg msg-in">Yes, book it.<span class="time">11:45 pm</span></div>
         <div class="booked">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>
@@ -39,5 +42,36 @@ const tick = '<svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke
       </div>
     </div>
   </div>
-  <figcaption class="small">Example conversation on WhatsApp</figcaption>
+  <figcaption class="small">Example conversation</figcaption>
+  <a class="btn btn-white" id="hero-try" href={LINKS.trial}>Try it yourself</a>
 </figure>
+
+<style is:global>
+  #hero-chat.playing > * { transition: opacity .3s ease, transform .3s ease; }
+  #hero-chat.playing > .wait { opacity: 0; transform: translateY(8px); }
+  /* Typing: the bubble is there with three dots before its words, at its final size, so nothing on the page moves. */
+  #hero-chat .typing { color: transparent; position: relative; }
+  #hero-chat .typing * { visibility: hidden; }
+  #hero-chat .typing::after { content: ''; position: absolute; left: 14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--ink-3); box-shadow: 11px 0 var(--ink-3), 22px 0 var(--ink-3); animation: hero-dots 1s infinite alternate; }
+  @keyframes hero-dots { from { opacity: .35; } to { opacity: 1; } }
+</style>
+<script>
+  const chat = document.getElementById('hero-chat')
+  if (chat && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const parts = [...chat.children] as HTMLElement[]
+    let at = parts.length, typing = false, timer = 0, on = false       // starts as the finished chat, then plays
+    const step = () => {
+      if (!on) return
+      let next = 900
+      if (at >= parts.length) { parts.forEach((p) => p.classList.add('wait')); chat.classList.add('playing'); at = 0; next = 400 }
+      else {
+        const p = parts[at]
+        p.classList.remove('wait')
+        if (p.classList.contains('msg-out') && !typing) { p.classList.add('typing'); typing = true; next = 1100 }
+        else { p.classList.remove('typing'); typing = false; at++; next = at >= parts.length ? 5000 : p.classList.contains('msg-out') ? 1500 : 900 }
+      }
+      timer = window.setTimeout(step, next)
+    }
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; clearTimeout(timer); if (on) timer = window.setTimeout(step, at >= parts.length ? 2500 : 500) }, { threshold: 0.2 }).observe(chat)
+  }
+</script>
