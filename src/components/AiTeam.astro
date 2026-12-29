@@ -39,7 +39,7 @@ const rows: [string, string, string][] = [
 <section id="ai-team" class="section ait">
   <div class="wrap stack gap-40">
     <div class="stack center gap-16 ait-head">
-      <h2 class="h2">Your AI sales team. Seven teammates that never miss a lead.</h2>
+      <h2 class="h2">Your AI sales team. Seven AI Team Agents that never miss a lead.</h2>
       <p class="lead">They answer every enquiry in seconds, find out what the buyer wants, book the site visit and chase the buyers who go quiet. Your people spend their day on site visits and closings.</p>
       <p class="ait-proof">Reaching a lead within 5 minutes instead of 30 makes contact 100× more likely.<a href="#ait-sources" aria-label="Source 1">¹</a></p>
       <div class="btns ait-btns"><a class="btn btn-lg btn-primary" href={LINKS.trial}>Start free for 14 days</a><a class="btn btn-lg btn-white" href={LINKS.demo}>Book a demo</a></div>
@@ -90,7 +90,10 @@ const rows: [string, string, string][] = [
     <div class="ait-past">
       <h3 class="h3">Firms we've worked with</h3>
       <p class="body">These real estate firms used our earlier platform.</p>
-      <ul>{worked.map((n) => <li>{n}</li>)}</ul>
+      <div class="ait-slide">
+        <div class="ait-track">{[false, true].map((copy) => <ul aria-hidden={copy ? 'true' : undefined}>{worked.map((n) => <li>{n}</li>)}</ul>)}</div>
+      </div>
+      <button type="button" class="ait-stop">Pause</button>
       <p class="small">Outside real estate, it was also used by {new Intl.ListFormat('en-IN').format(workedOther)}</p>
     </div>
 
@@ -172,9 +175,19 @@ const rows: [string, string, string][] = [
   @keyframes ait-day { 0%, 8% { background: #bcd9ee; } 16%, 72% { background: var(--ai); } 84%, 100% { background: #bcd9ee; } }
   @keyframes ait-type { 0% { width: 0; } 24%, 94% { width: 100%; } 100% { width: 0; } }
 
-  .ait-past { display: grid; gap: 12px; justify-items: center; text-align: center; background: var(--panel); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px); }
-  .ait-past ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .ait-past li { padding: 12px 22px; background: #fff; border: 1px solid var(--line); border-radius: 24px; font-size: 17px; font-weight: 700; color: var(--navy); }
+  .ait-past { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: center; text-align: center; background: var(--panel); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px) 0; }
+  .ait-past > p { padding: 0 24px; }
+  .ait-slide { width: 100%; overflow: hidden; margin-top: 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .ait-track { display: flex; width: max-content; animation: ait-slide 40s linear infinite; }
+  .ait-slide:hover .ait-track, .ait-past.is-paused .ait-track { animation-play-state: paused; }
+  .ait-past ul { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
+  .ait-stop { background: none; border: 0; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2); text-decoration: underline; cursor: pointer; }
+  @keyframes ait-slide { to { transform: translateX(-50%); } }
+  .ait-past li { margin: 0 6px; white-space: nowrap; padding: 16px 30px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.01em; color: var(--navy); }
+  @media (prefers-reduced-motion: reduce) {
+    .ait-slide { -webkit-mask-image: none; mask-image: none; } .ait-track { width: auto; animation: none; } .ait-stop, .ait-past ul[aria-hidden] { display: none; }
+    .ait-past ul { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 12px 0; padding: 0 12px; } .ait-past li { white-space: normal; }
+  }
   .ait-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
   .ait-table th, .ait-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
   .ait-table tbody th { font-weight: 600; } .ait-table td + td { color: var(--navy); font-weight: 600; }
@@ -194,6 +207,10 @@ const rows: [string, string, string][] = [
     document.querySelectorAll('.ait-card').forEach((c) => seen.observe(c))
   }
   document.querySelectorAll('.ait-proof a').forEach((a) => a.addEventListener('click', () => { (document.getElementById('ait-sources') as HTMLDetailsElement).open = true }))
+  document.querySelector('.ait-stop')!.addEventListener('click', (e) => {
+    const b = e.currentTarget as HTMLButtonElement, off = document.querySelector('.ait-past')!.classList.toggle('is-paused')
+    b.textContent = off ? 'Play' : 'Pause'
+  })
   // The Growth price in the visitor's currency: their own choice on the pricing page, else their country (as there).
   const price = document.getElementById('ait-price')!
   const show = (cur: string) => { price.textContent = (cur === 'USD' ? price.dataset.usd : price.dataset.inr) ?? ''; document.getElementById('ait-gst')!.hidden = cur === 'USD' }
