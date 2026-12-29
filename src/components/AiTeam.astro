@@ -23,6 +23,8 @@ const cards: Card[] = [
   { key: 'calls', name: 'Call Notes', live: false, soon: [],
     copy: 'Turns every recorded call into notes, filled details and the next step, in Hindi, English or Kannada.', impact: 'Reps stop typing; managers hear every conversation in one line.' },
 ]
+// Places leads come from and tools that connect today (same list as the homepage FAQ). Plain names, no logos; never a client list.
+const connects = ['99acres', 'MagicBricks', 'Housing.com', 'Facebook lead ads', 'Instagram lead ads', 'WhatsApp', 'Website forms', 'Website chat', 'Missed calls', 'Make.com', 'n8n']
 const rows: [string, string, string][] = [
   ['Fast replies to new leads', '37% of firms reply within an hour (US study)¹', '9 in 10 leads within 5 minutes (our quality bar)'],
   ['Leads that never get a reply', '23% of firms never reply (US study)¹', 'Almost none: every lead gets a WhatsApp reply'],
@@ -83,6 +85,17 @@ const rows: [string, string, string][] = [
       ))}
     </ul>
     <p class="tiny ait-mid">The moving pictures are examples with made-up buyers.</p>
+
+    <div class="stack center gap-16">
+      <h3 class="h3">Works with the places your leads already come from</h3>
+      <p class="body">Connect these once, and every enquiry lands in one inbox and gets a reply.</p>
+      <div class="ait-strip">
+        <div class="ait-run">
+          {[false, true].map((copy) => <ul aria-hidden={copy ? 'true' : undefined}>{connects.map((n) => <li>{n}</li>)}</ul>)}
+        </div>
+      </div>
+      <p class="tiny">Names belong to their owners. They are lead sources and tools, not customers or partners.</p>
+    </div>
 
     <div class="stack gap-16">
       <h3 class="h3">What changes for a CP firm</h3>
@@ -162,6 +175,15 @@ const rows: [string, string, string][] = [
   @keyframes ait-day { 0%, 8% { background: #bcd9ee; } 16%, 72% { background: var(--ai); } 84%, 100% { background: #bcd9ee; } }
   @keyframes ait-type { 0% { width: 0; } 24%, 94% { width: 100%; } 100% { width: 0; } }
 
+  .ait-strip { width: 100%; overflow: hidden; background: var(--panel); border-radius: var(--radius-lg); padding: 28px 0; }
+  .ait-run { display: flex; width: max-content; animation: ait-run 45s linear infinite; }
+  .ait-strip:hover .ait-run { animation-play-state: paused; }
+  .ait-run ul { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
+  .ait-run li { margin: 0 8px; padding: 12px 22px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  @keyframes ait-run { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ait-run { width: auto; animation: none; } .ait-run ul { flex: 1; flex-wrap: wrap; justify-content: center; gap: 12px 0; } .ait-run ul[aria-hidden] { display: none; }
+  }
   .ait-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
   .ait-table th, .ait-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
   .ait-table tbody th { font-weight: 600; } .ait-table td + td { color: var(--navy); font-weight: 600; }
