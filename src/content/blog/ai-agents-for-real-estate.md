@@ -17,7 +17,7 @@ faqs:
     a: "Yes. WhatsApp's policy asks for opt-in permission before a business messages someone, whether a person or software is typing, and you must stop when they ask. Add a clear line to your forms saying you will reply on WhatsApp, and keep a record of it. Never load a bought list of numbers into an AI agent."
   - q: "Is an AI agent useful for a single broker or a small team?"
     a: "It can be, if enquiries arrive while you are on site visits, driving or asleep. If you get only a handful of leads a week and already answer each one within minutes, a saved WhatsApp reply may be enough. Count how many enquiries last month waited over an hour for a first reply. That number tells you whether you need help."
-draft: true
+draft: false
 ---
 
 An AI agent for real estate is software that talks to a property buyer and works toward a goal, usually a booked site visit. It can reply at once, ask about budget and timeline, book the visit and send reminders. People still need to show the property, negotiate, confirm final prices and take responsibility for what the buyer was told.
@@ -106,7 +106,7 @@ If those 300 leads cost you ₹500 each, you spent ₹1.5 lakh to get them. Mess
 
 The main risk is a confident wrong answer, and your firm should expect to answer for it. In 2024 a Canadian tribunal held Air Canada liable after its website chatbot gave a customer wrong information about a refund, and rejected the argument that the chatbot was responsible for itself. That ruling does not bind Indian courts, but it is a sensible warning.
 
-- **RERA.** Under the Real Estate (Regulation and Development) Act, 2016, Section 10 bars registered agents from unfair practices such as false or misleading representations, and Section 12 lets buyers claim against a promoter over false statements in an advertisement or prospectus. Treat every AI reply about approvals, area or possession as a statement by your firm.
+- **RERA.** Under the Real Estate (Regulation and Development) Act, 2016, Section 10 bars registered agents from unfair practices such as false or misleading representations, and Section 12 makes a promoter compensate buyers who paid an advance and lost money because of a false statement in an advertisement or prospectus. Treat every AI reply about approvals, area or possession as a statement by your firm.
 - **WhatsApp.** The Business Messaging Policy requires opt-in, asks you to honour every opt-out, and says automated replies need a prompt, clear route to a human. Since 15 January 2026, general-purpose AI chatbots are not allowed on the WhatsApp Business API, while bots that serve a business's own customers are.
 - **Personal data.** The Digital Personal Data Protection Rules, 2025 were notified on 14 November 2025, with 18 months for phased compliance. They require a clear consent notice stating why you collect the data, and buyers can withdraw consent. Ask any vendor where chats are stored and how one buyer's data is deleted.
 
@@ -129,16 +129,16 @@ Fail it on test 4, 5 or 8 and do not go live, however good the rest looks.
 
 Then run it on one lead source for two weeks. Count leads answered within five minutes, leads with all four answers saved, visits booked and visits that happened. Compare them with the two weeks before. Read 20 chats a week yourself. Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, citing rising costs, unclear value and weak risk controls; a small test with a clear count protects you from all three.
 
-If your leads are scattered across portals and phones, fix that first with our guide to [real estate lead management for portal leads](/blog/stop-losing-portal-leads-99acres-magicbricks/). An AI agent cannot answer an enquiry it never receives.
+If your leads are scattered across phones and portals such as 99acres, MagicBricks and Housing.com, fix that first with our guide to [real estate lead management for portal leads](/blog/stop-losing-portal-leads-99acres-magicbricks/). An AI agent cannot answer an enquiry it never receives.
 
 ## How Leadschilly helps builders, channel partners and realtors grow
 
 Leadschilly is the AI sales team for real estate firms: it answers every lead on WhatsApp, qualifies the buyer and books the site visit. It is built around the split in this article. The AI takes the first reply, the four qualifying questions, the booking and the reminders. Your rep gets the full chat, and when the rep types, the AI steps back for that lead. It replies in English, Hindi, Hinglish and Kannada. AI voice calls are not part of it today.
 
-- **Builders and developers:** enquiries from 99acres, MagicBricks, Housing.com, Meta lead ads and your website reach one inbox, and you see cost per site visit by source, so ad money can move to what brings visits. We can set it up and run it for you with [AI Sales Automation for Real Estate](/ai-automation/).
-- **Channel partners:** answer buyers for several projects at once, day or night, and keep every buyer's history with your firm when a rep leaves. [Start a free 14-day trial](https://my.leadschilly.com/start?utm_source=blog&utm_campaign=ai-agents-for-real-estate), no card needed, and run the eight tests on it.
+- **Builders and developers:** portal enquiry emails, Meta lead ads and your website enquiries reach one inbox, and you see cost per site visit by source, so ad money can move to what brings visits. We can set it up and run it for you with [AI Sales Automation for Real Estate](/ai-automation/).
+- **Channel partners:** answer buyers for several projects at once, day or night, and keep every buyer's history with your firm when a rep leaves. [Start a free 14-day trial](https://my.leadschilly.com/start?utm_source=blog&utm_campaign=ai-agents-for-real-estate), no card needed, and test it with your own questions first.
 - **Brokers and realtors:** stay with the buyer in front of you while new enquiries get a reply and a visit slot. See [how it works](/how-it-works/), step by step.
 
-Want to try to trip it up live? [Book a demo](https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=blog&utm_campaign=ai-agents-for-real-estate).
+Want to see a live conversation and ask the hard questions? [Book a demo](https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=blog&utm_campaign=ai-agents-for-real-estate).
 
 *Sources: Gartner, [agentic AI press release, 25 June 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027); Meta for Developers, [pricing for non-template messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages/); Business Standard, [WhatsApp Business pricing changes, 1 October 2026](https://www.business-standard.com/world-news/whatsapp-business-pricing-changes-from-today-what-indian-firms-should-know-126100100165_1.html); McCarthy Tétrault, [Moffatt v. Air Canada](https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot); [RERA Act, 2016](https://lddashboard.legislative.gov.in/sites/default/files/A2016-16_0.pdf); [WhatsApp Business Messaging Policy](https://whatsappbusiness.com/policy/); respond.io, [WhatsApp's general-purpose chatbot ban](https://respond.io/blog/whatsapp-general-purpose-chatbots-ban); PIB, [DPDP Rules, 2025](https://pib.gov.in/PressReleasePage.aspx?PRID=2190655).*
