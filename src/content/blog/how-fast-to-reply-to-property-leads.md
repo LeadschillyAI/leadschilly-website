@@ -69,7 +69,7 @@ Track one number: how long it takes from enquiry to first reply, for every sourc
 
 You can run this playbook manually with templates, a shared calendar and discipline. Many teams start that way.
 
-Or you can let software do the first reply. Leadschilly answers every new property lead on WhatsApp in seconds, asks the qualifying questions, books the site visit and hands the buyer to your rep with the full chat. Your reps start their day with booked visits instead of a list of people to chase.
+Or you can let software do the first reply. Our guide to [what an AI agent for real estate can and cannot do](/blog/ai-agents-for-real-estate/) explains which tasks to hand over and how to test a tool first. Leadschilly answers every new property lead on WhatsApp in seconds, asks the qualifying questions, books the site visit and hands the buyer to your rep with the full chat. Your reps start their day with booked visits instead of a list of people to chase.
 
 Want to see it as a buyer would? Send "Hi" to 080 6217 8859 on WhatsApp.
 
