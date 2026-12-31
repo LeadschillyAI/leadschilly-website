@@ -19,7 +19,8 @@ export const SITE = {
   cin: 'U62011KA2024PTC196250',
   gstin: '29AAGCL0812J1ZI',
   email: 'admin@leadschilly.com',
-  whatsappDisplay: '080 6217 8859',
+  whatsappDisplay: '+91 76761 68167',
+  phoneDisplay: '080 6217 8859', // calls only; WhatsApp moved to the number above
   phoneIntl: '+91-80-6217-8859',
   sameAs: [
     'https://www.linkedin.com/company/leadschilly-com',
@@ -35,14 +36,14 @@ export const GTM_ID = 'GTM-5LNQKJN2'
 // Stream "leadschilly.com - GA4" in property 340446040 (sent by Deepanshu, 27 Oct 2026).
 export const GA_ID = 'G-DS81JJZWY7'
 
-// Is our own WhatsApp number (080 6217 8859) answered by the Leadschilly AI?
+// Is our own WhatsApp number (+91 76761 68167) answered by the Leadschilly AI?
 // false (27 Oct 2026): the number is still on the WhatsApp Business phone app and a person replies, so the site
 // must not promise an AI reply. Set to true the day the number is connected in my.leadschilly.com with the AI on.
 export const AI_ON_OUR_NUMBER = false
 
 export const LINKS = {
-  whatsappHi: 'https://wa.me/918062178859?text=Hi',
-  whatsapp: 'https://wa.me/918062178859',
+  whatsappHi: 'https://wa.me/917676168167?text=Hi',
+  whatsapp: 'https://wa.me/917676168167',
   login: 'https://my.leadschilly.com',
   // Main button (6 Dec 2026): self-serve free 14-day trial at my.leadschilly.com/start.
   trial: 'https://my.leadschilly.com/start?utm_source=website&utm_campaign=free_trial',
