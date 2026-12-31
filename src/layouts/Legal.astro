@@ -5,7 +5,7 @@ interface Props { title: string; description: string; draft?: boolean; html?: st
 const { title, description, draft = false, html } = Astro.props
 ---
 <Base title={`${title} | Leadschilly`} description={description} noindex={draft}>
-  <section class="wrap" style="padding-top: 56px; padding-bottom: 96px;">
+  <section class="wrap" style="padding-top: 56px; padding-bottom: var(--gap-section);">
     {draft && (
       <div class="draft-note">
         <h1 class="h2" style="margin-bottom: 16px;">{title}</h1>
