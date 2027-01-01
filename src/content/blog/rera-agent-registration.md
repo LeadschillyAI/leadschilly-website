@@ -8,7 +8,7 @@ faqs:
   - q: "Can I sell property in India without RERA registration?"
     a: "Not in a RERA-registered project. Section 9 of the RERA Act, 2016 bars an agent from facilitating a sale or purchase in one without registering first. The section is written around projects sold by a promoter, so an ordinary resale or rental between two private people is a different case. Rules and readings vary, so ask your state authority if most of your work is resale."
   - q: "How long does RERA agent registration take?"
-    a: "State rules generally give the authority 30 days to approve or reject a complete application. Under Section 9(4) of the Act, if you hear nothing about a defect or rejection in that period, you are deemed registered. In practice, a missing document restarts the conversation, so add time for corrections, and for training and an exam in Maharashtra and Uttar Pradesh."
+    a: "Each state sets its own period: in Karnataka and Maharashtra it is 30 days. Under Section 9(4) of the Act, if you hear nothing about a defect or rejection in that period, you are deemed registered. In practice, a missing document restarts the conversation, so add time for corrections, and for training and an exam in Maharashtra and Uttar Pradesh."
   - q: "Is one RERA registration valid all over India?"
     a: "No. A registration covers the whole of the state or union territory that granted it, and nothing beyond. If you sell projects in Bengaluru and Hyderabad, you need one from Karnataka and another from Telangana, with separate fees and renewal dates. Start with the state where you already have buyers, and add the second when a real project calls for it."
   - q: "Do my sales staff need their own RERA registration?"
@@ -17,12 +17,12 @@ faqs:
     a: "Open the website of that state's RERA authority and look for its list or search of registered agents. Search by name or registration number, then match the name, address and expiry date with the certificate you were shown. A number from another state does not count. If nothing appears, ask the agent for the certificate and call the authority."
   - q: "What happens if my RERA registration expires?"
     a: "You should stop selling in registered projects until it is valid again, because the Act treats you like any unregistered agent. Tamil Nadu's rules allow a late renewal with a late fee, but do not assume every state does. Put the expiry date in your calendar with a reminder six months earlier, which leaves time for training where it is required."
-draft: true
+draft: false
 ---
 
 RERA agent registration is the state licence a property agent needs before selling in a RERA-registered project. You apply online to your state's authority with your PAN, photo, address proof and business papers, pay the fee, and get a number valid for five years in most states. Individual fees run from ₹10,000 to ₹50,000 in the states below.
 
-Two things catch agents out. Fees printed on many websites are old: Haryana's individual fee has been ₹50,000 since May 2024, yet some guides still say ₹25,000. And in Maharashtra and Uttar Pradesh, you must finish training and pass an exam before you can register at all.
+Two things catch agents out. Fees change, and older guides do not always catch up: Haryana's individual fee has been ₹50,000 since May 2024, so ignore any figure published before that. And in Maharashtra and Uttar Pradesh, you must finish training and pass an exam before you can register at all.
 
 ## Who needs RERA agent registration?
 
@@ -69,7 +69,7 @@ Most states ask for the same core set, so scan these once and reuse them. The ap
 | Partnership deed, or memorandum and articles | No | Yes |
 | Income tax returns, last 3 years, or a declaration | Uttar Pradesh, Maharashtra | Uttar Pradesh, Maharashtra |
 | Letterhead and rubber stamp sample | Uttar Pradesh, Maharashtra | Uttar Pradesh, Maharashtra |
-| Declaration about criminal cases | Maharashtra; Uttar Pradesh if it applies | Maharashtra; Uttar Pradesh if it applies |
+| Declaration about criminal cases, even if you have none | Uttar Pradesh, Maharashtra | Uttar Pradesh, Maharashtra |
 | Training certificate | Uttar Pradesh, Maharashtra | Uttar Pradesh, Maharashtra |
 
 Read your state's address rule closely. HARERA Gurugram asks for proof of a commercial address, not a residential one, which matters if you work from home.
@@ -86,7 +86,7 @@ Apply on your state authority's website in seven steps. Screens differ, but the 
 6. **Pay the fee and save the receipt.** HARERA Gurugram also wants a printed set handed in at its office.
 7. **Check your login and email twice a week.** If the authority raises a defect, fix it at once.
 
-The authority normally has 30 days to approve or reject. It cannot reject you without giving you a hearing.
+Each state's rules set the time for a decision; in Karnataka and Maharashtra it is 30 days. The authority cannot reject you without giving you a chance to be heard.
 
 ### Checklist to avoid a rejection
 
@@ -99,7 +99,7 @@ The authority normally has 30 days to approve or reject. It cannot reject you wi
 
 ## Which states need training or an exam for RERA agents?
 
-Maharashtra and Uttar Pradesh require training and an exam before registration or renewal. Rules are tightening, so check your own state even if a friend registered without it.
+Maharashtra and Uttar Pradesh require training and an exam before registration or renewal. Other states can add the same rule, so check your own state even if a friend registered without it.
 
 | | Maharashtra | Uttar Pradesh |
 |---|---|---|
@@ -110,7 +110,7 @@ Maharashtra and Uttar Pradesh require training and an exam before registration o
 
 UP RERA gave existing agents until 31 December 2026 to finish. If you missed it, contact the authority about the next batch before taking on new bookings. We found no announcement of an extension.
 
-Telangana has been reported to be planning a similar exam. Confirm the current position with TG RERA before you apply or renew.
+Telangana was reported in August 2023 to be planning a similar exam, and we found no official start date. Confirm the current position with TG RERA before you apply or renew.
 
 ## How does RERA agent registration work in Karnataka?
 
@@ -146,4 +146,4 @@ Leadschilly is the AI sales team for real estate firms: it answers every lead on
 
 Ready to see it with your own projects? [Book a demo](https://my.leadschilly.com/b/leadschilly-sales-video-call-d753?utm_source=blog&utm_campaign=rera-agent-registration).
 
-*This is general information, not legal advice. Sources: [RERA Act, 2016, Sections 9 and 10](https://lddashboard.legislative.gov.in/sites/default/files/A2016-16_0.pdf) and [Section 62](https://www.advocatekhoj.com/library/bareacts/realestate2016/62.php); [Karnataka Rules, 2017](https://www.legitquest.com/act/karnataka-real-estate-regulation-and-development-rules-2017/AF6F); [MahaRERA FAQs](https://maharera.maharashtra.gov.in/sites/default/files/inline-files/FAQ_1.pdf); [MahaRERA Order 41 of 2023 on training](https://taxguru.in/corporate-law/maharera-real-estate-agent-training-certification-guidelines.html); [Uttar Pradesh Rules, 2016](https://www.up-rera.in/pdf/rera.pdf) and [UP RERA agent manual](https://www.up-rera.in/usermanual/usermanual/User%20Manual%20for%20Agent%20Registration.pdf); [UP RERA training order, January 2026](https://www.livelawbiz.com/rera/up-rera-makes-training-mandatory-for-real-estate-agents-certificate-now-compulsory-for-registration-and-renewal-522589); [Haryana Amendment Rules, 2024](https://uncomplycate.com/wp-content/uploads/2024/06/Haryana-Real-Estate-Regulation-and-Development-Amendment-Rules-2024.pdf) and [HARERA Gurugram checklist](https://haryanarera.gov.in/login/viewPdf/Mjk3Mw==); [Tamil Nadu Rules, 2017](https://kygcms.tn.gov.in/cms_migrated/document/GO/hud_e_112_2017.pdf); [TG RERA FAQs](https://rera.telangana.gov.in/Faqs); [Delhi RERA FAQs](https://rera.delhi.gov.in/content/faq); [Telangana exam report](https://rera.news/updates/Certification-Exam-Introduced-for-Real-Estate-Agents-in-Telangana).*
+*This is general information, not legal advice. Sources: [RERA Act, 2016, Sections 9 and 10](https://lddashboard.legislative.gov.in/sites/default/files/A2016-16_0.pdf) and [Section 62](https://www.advocatekhoj.com/library/bareacts/realestate2016/62.php); [Karnataka Rules, 2017](https://www.legitquest.com/act/karnataka-real-estate-regulation-and-development-rules-2017/AF6F); [MahaRERA FAQs](https://maharera.maharashtra.gov.in/sites/default/files/inline-files/FAQ_1.pdf); [MahaRERA Order 41 of 2023 on training](https://taxguru.in/corporate-law/maharera-real-estate-agent-training-certification-guidelines.html); [Uttar Pradesh Rules, 2016](https://www.up-rera.in/pdf/rera.pdf) and [UP RERA agent manual](https://www.up-rera.in/usermanual/usermanual/User%20Manual%20for%20Agent%20Registration.pdf); [UP RERA training order, January 2026](https://www.livelawbiz.com/rera/up-rera-makes-training-mandatory-for-real-estate-agents-certificate-now-compulsory-for-registration-and-renewal-522589); [Haryana Amendment Rules, 2024](https://uncomplycate.com/wp-content/uploads/2024/06/Haryana-Real-Estate-Regulation-and-Development-Amendment-Rules-2024.pdf) and [HARERA Gurugram checklist](https://haryanarera.gov.in/login/viewPdf/Mjk3Mw==); [Tamil Nadu Rules, 2017](https://kygcms.tn.gov.in/cms_migrated/document/GO/hud_e_112_2017.pdf); [TG RERA FAQs](https://rera.telangana.gov.in/Faqs); [Delhi RERA FAQs](https://rera.delhi.gov.in/content/faq); [Telangana exam report, August 2023](https://www.constructionworld.in/latest-construction-news/real-estate-news/real-estate-agents-in-telangana-to-give-certification-exam/43716).*
