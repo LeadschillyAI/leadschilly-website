@@ -41,7 +41,7 @@ The trade-off is simple. You carry the cost of finding buyers, and in return you
 You become a channel partner in six steps. The RERA registration comes first, because developers ask for the number.
 
 1. **Decide where you will work.** Pick two or three localities and one budget range. "All of Bengaluru" is not a plan; "2 and 3 BHK in Whitefield and Sarjapur Road, ₹80 lakh to ₹1.5 crore" is.
-2. **Register as a real estate agent under RERA.** Apply on your state authority's website. Fees, forms, training and exam rules differ by state and change, so take them from the official site, not from a blog.
+2. **Register as a real estate agent under RERA.** Apply on your state authority's website. Fees, forms, training and exam rules differ by state and change, so confirm them on the official site before you pay. Our guide to [RERA agent registration](/blog/rera-agent-registration/) lists the steps, documents and fees for seven states.
 3. **Get your business papers in order.** PAN, a bank account in the right name, and GST registration if it applies to you. Ask a chartered accountant about GST before your first invoice.
 4. **Shortlist three to five developers.** Check that each project is RERA-registered. Section 10 of the Act says an agent must not facilitate a sale in a project that should be registered and is not.
 5. **Apply for empanelment and read the agreement.** Look for a "Channel partner" page on the developer's site, or ask the sourcing manager at the project. The next section lists what to check.
