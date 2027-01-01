@@ -1,0 +1,80 @@
+---
+// Leadschilly Academy: six short product lessons, free to watch. Lessons live in src/data/academy.ts.
+import Base from '../layouts/Base.astro'
+import { LINKS, SITE } from '../config'
+import { LESSONS } from '../data/academy'
+
+const file = (l: { n: number; slug: string }) => `/academy/${l.n}-${l.slug}`
+const mins = (s: number) => `${s} seconds`
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Leadschilly Academy lessons',
+  itemListElement: LESSONS.map((l) => ({
+    '@type': 'ListItem', position: l.n, name: l.title, url: `${SITE.url}/academy/#${l.slug}`,
+  })),
+}
+---
+<Base title="Leadschilly Academy: Learn It in Six Short Videos" description="Six free videos, each under a minute, that show real estate teams how to answer, hand over and follow up every lead in Leadschilly." schema={[schema]} current="/academy/">
+
+  <section class="band">
+    <div class="band-inner bg-sky" style="padding: 64px 24px 72px;">
+      <div class="inner stack center gap-16">
+        <p class="eyebrow">Leadschilly Academy</p>
+        <h1 class="h1" style="max-width: 1100px;">Six videos. <span class="underline-orange">Fewer lost leads.</span></h1>
+        <p class="lead" style="max-width: 720px;">Each one starts with a problem your sales team knows, then shows the exact taps that fix it. Every video is under a minute and free to watch.</p>
+        <div class="btns" style="justify-content: center; padding-top: 8px;">
+          <a class="btn btn-lg btn-primary lift" href={LINKS.demo}>Book a demo</a>
+          <a class="btn btn-lg btn-white" href={`#${LESSONS[0].slug}`}>Watch lesson 1</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 72px;">
+    <div class="wrap stack lessons">
+      {LESSONS.map((l) => (
+        <article class="lesson" id={l.slug}>
+          <div class="screen">
+            {l.youtube
+              ? <iframe src={`https://www.youtube-nocookie.com/embed/${l.youtube}?rel=0`} title={l.title} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+              : <video controls playsinline preload="none" poster={`${file(l)}.jpg`} width="1920" height="1080" aria-label={`Lesson ${l.n}: ${l.title}`}>
+                  <source src={`${file(l)}.mp4`} type="video/mp4">
+                  <track kind="captions" srclang="en" label="English" src={`${file(l)}.vtt`}>
+                </video>}
+          </div>
+          <div class="stack gap-12">
+            <p class="meta">Lesson {l.n} · {mins(l.secs)} · {l.who}</p>
+            <h2 class="title">{l.title}</h2>
+            <p class="pain">{l.pain}</p>
+            <ul>{l.learn.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+      <p class="note">The firm, people and numbers in these videos are made up. The voice is made with AI.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-inner bg-sky" style="padding: 72px 24px;">
+      <div class="inner stack center gap-16">
+        <h2 class="h2">See it with your own project</h2>
+        <p class="lead" style="max-width: 640px;">Bring one project. Watch our AI answer a buyer for it.</p>
+        <div class="btns" style="justify-content: center;"><a class="btn btn-lg btn-primary lift" href={LINKS.demo}>Book a demo</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lessons { gap: 72px; }
+  .lesson { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 40px; align-items: center; scroll-margin-top: 100px; }
+  .screen { border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--navy); box-shadow: var(--shadow-card); }
+  .screen video, .screen iframe { width: 100%; height: 100%; display: block; border: 0; }
+  .meta { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .title { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+  .pain { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .lesson ul { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; }
+  .note { font-size: 14px; color: var(--ink-2); text-align: center; }
+  @media (max-width: 860px) { .lesson { grid-template-columns: minmax(0, 1fr); gap: 20px; } .lessons { gap: 56px; } }
+</style>
