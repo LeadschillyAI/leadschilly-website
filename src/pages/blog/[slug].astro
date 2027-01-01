@@ -48,8 +48,8 @@ const faq = d.faqs.length
 <Base title={`${d.title} | Leadschilly`} description={d.description} schema={[article, crumbs, ...faq]} current="/blog/">
   <article>
     <header class="band">
-      <div class="band-inner bg-sky" style="padding: 64px 24px;">
-        <div class="inner stack gap-16" style="max-width: 760px;">
+      <div class="band-inner bg-sky band-top">
+        <div class="inner stack gap-16" style="max-width: 720px;">
           <a href="/blog/" class="small" style="font-weight: 600;">← All posts</a>
           <h1 class="h1" style="font-size: clamp(32px, 4vw, 50px); line-height: 1.12;">{d.title}</h1>
           <p class="lead">{d.description}</p>
@@ -88,8 +88,8 @@ const faq = d.faqs.length
       </section>
     )}
   </article>
-  <section style="padding: 80px 16px 96px;">
-    <div class="cta-block" style="padding: 64px 24px;">
+  <section class="cta-band">
+    <div class="cta-block">
       <div class="inner" style="gap: 20px;">
         <h2 style="font-size: clamp(28px, 3.4vw, 40px);">See how fast your leads could be answered.</h2>
         <p style="font-size: 17px;">{AI ? `Send "Hi" to ${SITE.whatsappDisplay} and our AI will treat you like a buyer.` : `Send "Hi" to ${SITE.whatsappDisplay} and we'll show you how it works on your own leads.`}</p>
